@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ilyas Arete — Web Developer &amp; Creative Technologist</title>
+<meta name="description" content="Portfolio of Ilyas Arete (iliyasarete) — I design and build fast, clean, easy-to-use digital products, from a rough sketch to a site running in production." />
+<meta name="theme-color" content="#0e0e10" />
+<meta property="og:title" content="Ilyas Arete — Portfolio" />
+<meta property="og:description" content="I make websites you want to touch. Talk, sketch, build, launch." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+
+<!--
+  ============================================================
+  EDIT YOUR DETAILS HERE (search for these sections):
+  • Your name        -> the big red block in the hero
+  • Your photo       -> .portrait-art code card in the hero (swap for an <img>)
+  • About text       -> #about paragraphs
+  • Projects & stats -> #work cards (data-cat = filter category)
+  • Email            -> script.js  (const CONTACT_EMAIL)
+  ============================================================
+-->
+</head>
+<body>
+
+<!-- ===== Loader (ECHO.-style glowing intro, video 3) ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-blob">
+    <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M100 12c28-10 62 6 78 32 14 24 10 58-2 82-14 26-46 44-76 40C70 162 38 144 24 118 10 92 14 56 34 34c17-18 40-27 66-22Z"/>
+    </svg>
+    <span class="loader-word">ILYAS.</span>
+  </div>
+  <p class="loader-sub">dipping the pen in ink…</p>
+</div>
+
+<div class="cursor-dot" id="cursor" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="top">
+  <a class="logo" href="#home" aria-label="Ilyas Arete — home">
+    <span class="logo-mark">i.</span>
+    <span class="logo-word">iliyas<em>arete</em></span>
+  </a>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#process">Process</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-cream btn-pill header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+  <!-- ===== Hero (video 1 layout + video 2 handwriting) ===== -->
+  <section class="hero" id="home">
+    <div class="hero-spotlight" aria-hidden="true"></div>
+    <div class="hero-outline" id="heroOutline" aria-hidden="true">PORTFOLIO&nbsp;PORTFOLIO&nbsp;</div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hand-hello reveal">
+          <span class="hand">Halo, I am</span>
+          <svg class="scribble scribble-hello" viewBox="0 0 220 24" fill="none" aria-hidden="true">
+            <path d="M4 16C40 6 90 20 128 10c30-8 58-4 88 2"/>
+          </svg>
+        </p>
+
+        <h1 class="name-block reveal" data-delay="1">ILYAS<br />ARETE</h1>
+
+        <p class="eyebrow reveal" data-delay="2"><span class="dot-sq"></span><span>WEB DEVELOPER&nbsp;&nbsp;|&nbsp;&nbsp;CREATIVE TECHNOLOGIST</span></p>
+
+        <p class="hero-lede reveal" data-delay="3">
+          I design and build fast, clean, easy-to-use digital products,
+          from a rough idea — a sketch on paper — to a site running in production.
+        </p>
+
+        <p class="hand-note reveal" data-delay="4">
+          i make websites you <span class="hand-u">want to touch.<svg class="scribble scribble-u" viewBox="0 0 160 14" fill="none" aria-hidden="true"><path d="M3 10C40 3 100 12 157 6"/></svg></span>
+        </p>
+
+        <div class="hero-actions reveal" data-delay="5">
+          <a class="btn btn-red" href="#contact">Get started <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#work">My projects</a>
+        </div>
+
+        <div class="hero-stats reveal" data-delay="6" aria-label="Highlights">
+          <div class="stat"><strong><span class="count" data-count="100">0</span>%</strong><span>ON TIME</span></div>
+          <div class="stat"><strong>&lt;<span class="count" data-count="2">0</span>s</strong><span>FAST LOADS</span></div>
+          <div class="stat"><strong><span class="count" data-count="24">0</span>/7</strong><span>BUILDING</span></div>
+        </div>
+      </div>
+
+      <div class="hero-side reveal" data-delay="3">
+        <div class="portrait tilt" id="portraitCard">
+          <span class="tape tape-tl" aria-hidden="true"></span>
+          <span class="tape tape-tr" aria-hidden="true"></span>
+          <!--
+            Portrait card. To use a real photo instead of this code card, replace the
+            .portrait-art div below with:
+            <div class="portrait-photo"><img src="you.jpg" alt="Portrait of Ilyas Arete" /></div>
+          -->
+          <div class="portrait-art" aria-label="Code card introducing Ilyas Arete">
+            <p class="pa-tab"><i></i><i></i><i></i> iliyas.js</p>
+            <pre class="pa-code"><span class="tk-k">const</span> <span class="tk-name">ilyas</span> = {
+  role: <span class="tk-str">"web developer"</span>,
+  superpower: <span class="tk-str">"talk · sketch · build · launch"</span>,
+  motto: <span class="tk-str">"no boring websites"</span>,
+  hireable: <span class="tk-bool">true</span>
+};</pre>
+            <p class="pa-big" aria-hidden="true">i<span>.</span></p>
+          </div>
+          <p class="portrait-cap hand">@iliyasarete — that’s me, building boring-free websites ✎</p>
+        </div>
+
+        <aside class="spec-card" aria-label="Quick facts">
+          <p><span>FOCUS</span> Interfaces people enjoy</p>
+          <p><span>STACK</span> HTML · CSS · JavaScript</p>
+          <p><span>STATUS</span> <i class="pulse-dot"></i> Open to projects</p>
+        </aside>
+      </div>
+    </div>
+
+    <p class="scroll-hint hand" aria-hidden="true">scroll down — the good stuff is below ↓</p>
+  </section>
+
+  <!-- ===== Marquee ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>WEB DEVELOPER ✦ CREATIVE TECHNOLOGIST ✦ TALK · SKETCH · BUILD · LAUNCH ✦ NO BORING WEBSITES ✦&nbsp;</span>
+      <span>WEB DEVELOPER ✦ CREATIVE TECHNOLOGIST ✦ TALK · SKETCH · BUILD · LAUNCH ✦ NO BORING WEBSITES ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ===== About (video 1: Background & Philosophy) ===== -->
+  <section class="section about" id="about">
+    <p class="sec-label reveal">// 01.00&nbsp;&nbsp;SEC_ABOUT <span>PROFILE</span></p>
+    <h2 class="reveal" data-delay="1">Background &amp; Philosophy</h2>
+
+    <div class="about-grid">
+      <div class="reveal" data-delay="2">
+        <!-- EDIT: your story -->
+        <p>
+          I’m <strong>Ilyas Arete</strong> — a developer who thinks like a designer and sketches
+          like a storyteller. I care about how software <em>feels</em> to use, not just whether it compiles,
+          and I’m known for being skilled, disciplined, honest, responsible, and dependable.
+        </p>
+        <p>
+          I have a solid foundation in front-end development: responsive interfaces, clean and
+          accessible code, and modern tooling — always keeping up with the latest technology so
+          every project is built to last, not just to launch.
+        </p>
+        <blockquote class="philosophy">
+          <p>“I build products that run reliably every day, rather than just looking good during a demo.”</p>
+          <cite class="hand">— my rule for every project</cite>
+        </blockquote>
+
+        <div class="toolkit" aria-label="Toolkit">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span>
+          <span>Git &amp; GitHub</span><span>UI Prototyping</span><span>Performance</span><span>Accessibility</span>
+        </div>
+      </div>
+
+      <ol class="principles reveal" data-delay="3">
+        <li>
+          <span class="p-num">01</span>
+          <div><h3>Start with the problem</h3><p>Not the template. I ask what the page must make a visitor do, then design backwards.</p></div>
+        </li>
+        <li>
+          <span class="p-num">02</span>
+          <div><h3>Sketch before I code</h3><p>A pen and paper find the boring ideas fast — before they cost anyone a rebuild.</p></div>
+          <span class="hand-annotation hand" aria-hidden="true">yes, really ↓</span>
+        </li>
+        <li>
+          <span class="p-num">03</span>
+          <div><h3>Ship, measure, refine</h3><p>Real users, real devices, real numbers. Launch is lap one, not the finish line.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Process (video 2: royal pen, on cream paper) ===== -->
+  <section class="section process" id="process">
+    <p class="sec-label sec-label-dark reveal">// 02.00&nbsp;&nbsp;SEC_PROCESS <span>HOW IT WORKS</span></p>
+    <h2 class="process-title hand reveal" data-delay="1">
+      Talk, sketch,<br />build, launch.
+      <svg class="scribble scribble-title" viewBox="0 0 420 30" fill="none" aria-hidden="true">
+        <path d="M6 20C90 6 210 26 300 12c44-7 80-4 114 4"/>
+        <path d="M330 8c26 2 50 8 76 14" />
+      </svg>
+    </h2>
+
+    <div class="process-grid">
+      <article class="step-card reveal" data-delay="1" style="--r:-1.2deg">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="step-num hand">1</span>
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 10h32v22H20l-9 8v-8H8z"/><path d="M15 18h18M15 25h11"/></svg>
+        <h3 class="hand">Talk</h3>
+        <p>First, we talk. What do you want people to feel — and do — on this page?</p>
+      </article>
+
+      <article class="step-card reveal" data-delay="2" style="--r:1deg">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="step-num hand">2</span>
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M34 6l8 8L18 38l-10 3 3-10z"/><path d="M28 12l8 8"/></svg>
+        <h3 class="hand">Sketch</h3>
+        <p>Then I sketch it by hand. Rough, honest, fast — the idea in ink before it’s in code.</p>
+      </article>
+
+      <article class="step-card reveal" data-delay="3" style="--r:-.6deg">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="step-num hand">3</span>
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14L6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg>
+        <h3 class="hand">Build</h3>
+        <p>Now the pen becomes code: clean, responsive and fast on every screen size.</p>
+      </article>
+
+      <article class="step-card reveal" data-delay="4" style="--r:1.4deg">
+        <span class="tape" aria-hidden="true"></span>
+        <span class="step-num hand">4</span>
+        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40c10-2 26-14 32-30-16 4-28 18-30 30z"/><path d="M8 40L4 44M14 34l-4 6"/></svg>
+        <h3 class="hand">Launch</h3>
+        <p>Deployed, tested on real devices, and shared with the world. That’s the fun part.</p>
+      </article>
+    </div>
+    <p class="hand process-note reveal" data-delay="2">* no boring websites. ever. — that’s the whole brief</p>
+  </section>
+
+  <!-- ===== Work (video 1 flagship/matrix + video 3 WORKS ’26) ===== -->
+  <section class="section work" id="work">
+    <p class="sec-label reveal">// 03.00&nbsp;&nbsp;SEC_FLAGSHIP <span>SELECTED WORK</span></p>
+    <div class="work-head reveal" data-delay="1">
+      <h2>Flagship Projects</h2>
+      <p>Systems that are already in production — and holding up on real users.</p>
+    </div>
+
+    <!-- Featured project : EDIT title / description / stats / link -->
+    <article class="flagship reveal" data-delay="2">
+      <div class="flagship-visual tilt" aria-hidden="true">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>app.iliyasarete.github.io</span></div>
+          <div class="browser-body">
+            <div class="dash-side"><b></b><b></b><b></b><b></b></div>
+            <div class="dash-main">
+              <div class="dash-bar w70"></div>
+              <div class="dash-cards"><span></span><span></span><span></span></div>
+              <div class="dash-bar w90"></div>
+              <div class="dash-bar w50 red"></div>
+            </div>
+          </div>
+        </div>
+        <span class="flagship-tag hand">the big one ↴</span>
+      </div>
+      <div class="flagship-copy">
+        <p class="mini-tag">● FLAGSHIP — RESPONSIVE WEB APPLICATION</p>
+        <h3>Responsive Web Application</h3>
+        <p>
+          An intuitive and responsive interface for visitors and administrators to access
+          information and services across desktop and mobile devices — one codebase, every screen.
+        </p>
+        <div class="flagship-stats">
+          <div><strong>100%</strong><span>RESPONSIVE</span></div>
+          <div><strong>&lt;2s</strong><span>LOAD TIME</span></div>
+          <div><strong>24/7</strong><span>LIVE</span></div>
+        </div>
+        <a class="btn btn-red" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <!-- WORKS ’26 rotating ring (video 3) -->
+    <div class="works-ring-wrap reveal" data-delay="1">
+      <p class="ring-caption hand">works ’26 — hover to freeze it ↻</p>
+      <div class="works-ring" id="worksRing" aria-label="Showcase of project types">
+        <span class="ring-centre">WORKS<br />’26</span>
+        <div class="ring-rotor">
+          <!-- EDIT: the six showcase cards below -->
+          <a class="ring-card rc1" href="#work" style="--a:0deg"><span>Landing<br />Pages</span></a>
+          <a class="ring-card rc2" href="#work" style="--a:60deg"><span>Web<br />Apps</span></a>
+          <a class="ring-card rc3" href="#work" style="--a:120deg"><span>E-Commerce</span></a>
+          <a class="ring-card rc4" href="#work" style="--a:180deg"><span>Dash-<br />boards</span></a>
+          <a class="ring-card rc5" href="#work" style="--a:240deg"><span>Auto-<br />mation</span></a>
+          <a class="ring-card rc6" href="#work" style="--a:300deg"><span>This<br />Site</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="matrix-head reveal">
+      <h3>Project Matrix</h3>
+      <p>Other work, chosen any way you like — filter by type:</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Websites</button>
+        <button class="filter-btn" data-filter="app">Web apps</button>
+        <button class="filter-btn" data-filter="auto">Automation</button>
+      </div>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+      <!-- EDIT: one card per project. data-cat: web | app | auto -->
+      <article class="project-card reveal" data-cat="web">
+        <div class="project-visual pv-portfolio"><span>portfolio</span></div>
+        <p class="mini-tag">● WEB — HTML · CSS · JS</p>
+        <h3>Portfolio Website</h3>
+        <p>A personal portfolio showcasing projects and skills — the site you are looking at right now.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="app" data-delay="1">
+        <div class="project-visual pv-shop"><span>shop&nbsp;·&nbsp;cart&nbsp;·&nbsp;checkout</span></div>
+        <p class="mini-tag">● WEB APP — JAVASCRIPT</p>
+        <h3>E-Commerce Platform</h3>
+        <p>Daily-use web application with products, cart and a clear path from browsing to buying.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="app" data-delay="2">
+        <div class="project-visual pv-admin"><span>admin&nbsp;panel</span></div>
+        <p class="mini-tag">● WEB APP — DASHBOARD</p>
+        <h3>Admin Dashboard</h3>
+        <p>A single-screen overview for managing content, users and day-to-day operations.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="auto" data-delay="1">
+        <div class="project-visual pv-bot"><span>daily&nbsp;report&nbsp;✓</span></div>
+        <p class="mini-tag">● AUTOMATION — SCRIPTING</p>
+        <h3>Daily Reporting Bot</h3>
+        <p>Collects data from multiple sources and delivers an automatic daily summary every morning.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="web" data-delay="2">
+        <div class="project-visual pv-landing"><span>landing&nbsp;page</span></div>
+        <p class="mini-tag">● WEBSITE — DESIGN + CODE</p>
+        <h3>Landing Pages</h3>
+        <p>One page, one job: explain the thing, make it beautiful, get the click.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+
+      <article class="project-card reveal" data-cat="app" data-delay="3">
+        <div class="project-visual pv-mobile"><span>mobile-first</span></div>
+        <p class="mini-tag">● WEB APP — RESPONSIVE</p>
+        <h3>Mobile-First Web App</h3>
+        <p>Built for the phone first, then scaled up — because that’s where your users actually are.</p>
+        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Contact (video 2 cream + video 1 CTA) ===== -->
+  <section class="section contact" id="contact">
+    <p class="sec-label sec-label-dark reveal">// 04.00&nbsp;&nbsp;SEC_CONTACT <span>SAY HELLO</span></p>
+    <h2 class="contact-hand hand reveal" data-delay="1">Let’s make something<br />people want to touch.</h2>
+    <p class="contact-big reveal" data-delay="2">Let’s Connect and<br />Build Something<br /><span class="outline-word">Extraordinary.</span></p>
+
+    <div class="contact-actions reveal" data-delay="3">
+      <a class="btn btn-ink" id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hello on GitHub <span aria-hidden="true">↗</span></a>
+      <button class="btn btn-outline-ink" id="copyHandle" type="button">Copy my GitHub handle</button>
+    </div>
+    <p class="hand contact-github reveal" data-delay="4">github.com/iliyasarete</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year">2026</span> Ilyas Arete · Built with ink &amp; code</p>
+  <p class="hand footer-hand">talk, sketch, build, launch. — again?</p>
+  <a href="#home" class="to-top">Back to top ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
