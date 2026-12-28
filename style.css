@@ -34,7 +34,7 @@ button{font-family:inherit;cursor:pointer}
 .intro{
   position:fixed;inset:0;z-index:100;background:var(--black);
   display:flex;align-items:center;justify-content:center;
-  animation:introOut .7s ease 4.95s forwards;transition:opacity .6s ease,visibility .6s;
+  animation:introOut .7s ease 3.95s forwards;transition:opacity .6s ease,visibility .6s;
 }
 .intro.done{opacity:0;visibility:hidden;pointer-events:none;animation:none}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
@@ -42,13 +42,13 @@ button{font-family:inherit;cursor:pointer}
 .intro-dot{
   position:absolute;left:50%;top:42%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;
   box-shadow:0 0 24px 8px rgba(255,255,255,.55),0 0 76px 34px rgba(170,195,255,.22);
-  animation:dotLife .95s ease both;
+  animation:dotLife .75s ease both;
 }
 @keyframes dotLife{0%{transform:scale(.35);opacity:0}18%{opacity:1}55%{transform:scale(1.25);opacity:1}78%{transform:scale(.9);opacity:1}100%{transform:scale(.55);opacity:0}}
 .intro-bang{
   position:absolute;left:50%;top:42%;font-weight:900;font-size:clamp(3rem,8vw,6rem);color:#fff;line-height:1;
   text-shadow:0 0 26px rgba(255,255,255,.6);
-  animation:bangIn .45s var(--ease) .85s both,bangOut .3s ease 1.3s both;
+  animation:bangIn .45s var(--ease) .6s both,bangOut .3s ease 1.02s both;
 }
 @keyframes bangIn{from{opacity:0;transform:translate(-50%,-58%) scaleY(.08)}to{opacity:1;transform:translate(-50%,-58%) scaleY(1)}}
 @keyframes bangOut{from{opacity:1}to{opacity:0;transform:translate(-50%,-58%) scaleY(.55)}}
@@ -60,15 +60,15 @@ button{font-family:inherit;cursor:pointer}
   transition:transform .18s ease,opacity .18s ease;
 }
 .intro-letter:not(.intro-extra){animation:letterFly .7s var(--ease) both}
-.intro-letter:nth-child(1){animation-delay:1.35s}
-.intro-letter:nth-child(2){animation-delay:1.44s}
-.intro-letter:nth-child(3){animation-delay:1.53s}
-.intro-letter:nth-child(4){animation-delay:1.62s}
-.intro-letter:nth-child(5){animation-delay:1.71s}
+.intro-letter:nth-child(1){animation-delay:.95s}
+.intro-letter:nth-child(2){animation-delay:1.02s}
+.intro-letter:nth-child(3){animation-delay:1.09s}
+.intro-letter:nth-child(4){animation-delay:1.16s}
+.intro-letter:nth-child(5){animation-delay:1.23s}
 @keyframes letterFly{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(2.1)}to{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
 .intro-extra{opacity:0;transform:scale(.6);width:0;overflow:hidden;transition:width .28s ease,opacity .28s ease,transform .28s ease}
 .intro-letter.flip{transform:rotateX(88deg) scaleY(.25);opacity:.25}
-.intro-sub{margin-top:1rem;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);opacity:0;animation:fadeIn .6s ease 4.35s both}
+.intro-sub{margin-top:1rem;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);opacity:0;animation:fadeIn .6s ease 3.3s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* ---------- header ---------- */
@@ -77,7 +77,7 @@ button{font-family:inherit;cursor:pointer}
   display:flex;align-items:center;gap:2rem;padding:0 clamp(1.1rem,4vw,3rem);
   background:linear-gradient(to bottom,rgba(5,5,7,.92),rgba(5,5,7,.75));
   border-bottom:1px solid rgba(255,59,48,.55);
-  animation:navDown .8s var(--ease) 5s both;
+  animation:navDown .8s var(--ease) 3.9s both;
 }
 @keyframes navDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
 .logo{font-weight:900;font-size:.95rem;letter-spacing:.14em;color:#fff}
@@ -106,7 +106,7 @@ button{font-family:inherit;cursor:pointer}
   width:100%;height:100%;object-fit:cover;object-position:center 10%;
   -webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 40%,#000 52%,transparent 76%);
   mask-image:radial-gradient(ellipse 74% 80% at 50% 40%,#000 52%,transparent 76%);
-  animation:personRise 1.2s var(--ease) 4.9s both;
+  animation:personRise 1.2s var(--ease) 3.8s both;
 }
 @keyframes personRise{from{transform:translateY(54px);opacity:0}to{transform:translateY(0);opacity:1}}
 .hero-title{position:relative;z-index:1;font-weight:900;line-height:.95;letter-spacing:-.01em;font-size:clamp(3rem,10.5vw,9rem);text-align:center}
@@ -115,7 +115,7 @@ button{font-family:inherit;cursor:pointer}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero-role{position:relative;z-index:5;align-self:flex-start;margin-left:clamp(1rem,9vw,9rem);margin-top:.4rem;font-style:italic;font-size:clamp(1rem,2.2vw,1.4rem);color:rgba(255,255,255,.85)}
-.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);animation:cornerFade 1s ease 5.8s both}
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);animation:cornerFade 1s ease 4.6s both,scrollBob 1.8s ease-in-out 5.7s infinite}
 @keyframes cornerFade{from{opacity:0}to{opacity:1}}
 
 /* ---------- sections common ---------- */
@@ -273,4 +273,22 @@ button{font-family:inherit;cursor:pointer}
   .reveal{opacity:1;transform:none}
   .fin-inner{transform:none!important}
   .stack-row-inner{animation:none}
+}
+
+/* ---------- extra motion upgrades ---------- */
+@keyframes chromeShift{from{background-position:50% 0%}to{background-position:50% 100%}}
+.hero-title-text,.chrome-heading,.projects-title,.fin-chrome{background-size:100% 220%;animation:chromeShift 7s ease-in-out infinite alternate}
+.intro-letter{background-size:100% 220%;animation:letterFly .7s var(--ease) both,chromeShift 7s ease-in-out infinite alternate}
+.fin-fire{background-size:220% 100%;animation:fireShift 5s ease-in-out infinite alternate}
+@keyframes fireShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
+.site-header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(var(--scrollp,0));transform-origin:left}
+.split-title span{display:inline-block;transform:translateY(70%);opacity:0;transition:transform .7s var(--ease),opacity .7s ease}
+.split-title.in span{transform:none;opacity:1}
+.project-row.reveal{transform:translateX(-38px)}
+.project-row-flip.reveal{transform:translateX(38px)}
+.project-row.reveal.in{transform:translateX(0)}
+@media(prefers-reduced-motion:reduce){
+  .split-title span{transform:none;opacity:1}
+  .project-row.reveal{transform:none}
 }

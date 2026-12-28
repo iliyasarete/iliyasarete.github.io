@@ -46,12 +46,12 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     later(() => morphStep(i + 1), 260);
   }
   if (intro && !reduceMotion) {
-    later(() => morphStep(0), 2600);
+    later(() => morphStep(0), 1900);
     intro.addEventListener("click", finishIntroInstantly);
   }
   const hideIntro = () => { if (intro) intro.classList.add("done"); introDone = true; morphTimers.forEach(clearTimeout); };
-  window.addEventListener("load", () => setTimeout(hideIntro, 4950));
-  setTimeout(hideIntro, 6500);
+  window.addEventListener("load", () => setTimeout(hideIntro, 3950));
+  setTimeout(hideIntro, 5200);
 
   /* ---------- year ---------- */
   const yearEl = document.getElementById("year");
@@ -162,7 +162,7 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         pVisible = entries[0].isIntersecting;
-        if (pVisible && !pRaf) { if (!pStart) pStart = performance.now() + 4800; pRaf = requestAnimationFrame(particleFrame); }
+        if (pVisible && !pRaf) { if (!pStart) pStart = performance.now() + 3800; pRaf = requestAnimationFrame(particleFrame); }
       }, { threshold: 0.1 }).observe(heroSection);
     }
   }
@@ -271,6 +271,7 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7, attached: true };
     let paddle = { x: 0, w: 120, h: 10, y: 0 };
     let lives = 3, gameVisible = false, gameRaf = null, gameLast = null, serveTimer = null;
+    const ballTrail = [], hitParticles = [];
     const keys = new Set();
     const BALL_SPEED = 350;
 
@@ -339,6 +340,20 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
         if (!b.alive) continue;
         gctx.fillRect(b.x, b.y, b.w, b.h);
       }
+      // ball trail
+      ballTrail.forEach((tp, i) => {
+        gctx.globalAlpha = (i / Math.max(ballTrail.length, 1)) * 0.3;
+        gctx.fillStyle = "#ff3b30";
+        gctx.beginPath(); gctx.arc(tp.x, tp.y, ball.r * (0.4 + 0.5 * (i / Math.max(ballTrail.length, 1))), 0, Math.PI * 2); gctx.fill();
+      });
+      gctx.globalAlpha = 1;
+      // brick-hit particles
+      gctx.fillStyle = "#f2f5ff";
+      for (const hp of hitParticles) {
+        gctx.globalAlpha = clamp(hp.life * 2, 0, 1);
+        gctx.fillRect(hp.x - 2, hp.y - 2, 4, 4);
+      }
+      gctx.globalAlpha = 1;
       // paddle
       const grad = gctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
       grad.addColorStop(0, "#ff3b30"); grad.addColorStop(0.6, "#ff6a3d"); grad.addColorStop(1, "#ffb03d");
@@ -357,6 +372,11 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       gctx.beginPath(); gctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); gctx.fill();
     }
     function stepGame(dt) {
+      for (let i = hitParticles.length - 1; i >= 0; i--) {
+        const hp = hitParticles[i];
+        hp.x += hp.vx * dt; hp.y += hp.vy * dt; hp.vy += 260 * dt; hp.life -= dt;
+        if (hp.life <= 0) hitParticles.splice(i, 1);
+      }
       // keyboard paddle
       const keySpeed = 620 * dt;
       if (keys.has("ArrowLeft")) paddle.x -= keySpeed;
@@ -371,6 +391,8 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       const prevX = ball.x, prevY = ball.y;
       ball.x += ball.vx * dt;
       ball.y += ball.vy * dt;
+      ballTrail.push({ x: ball.x, y: ball.y });
+      if (ballTrail.length > 10) ballTrail.shift();
       // walls
       if (ball.x - ball.r < 4) { ball.x = ball.r + 4; ball.vx = Math.abs(ball.vx); }
       if (ball.x + ball.r > GW - 4) { ball.x = GW - ball.r - 4; ball.vx = -Math.abs(ball.vx); }
@@ -393,6 +415,9 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
         const dx = ball.x - nx, dy = ball.y - ny;
         if (dx * dx + dy * dy <= ball.r * ball.r) {
           b.alive = false;
+          for (let k = 0; k < 6; k++) {
+            hitParticles.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, vx: (Math.random() - 0.5) * 190, vy: (Math.random() - 0.7) * 190, life: 0.5 });
+          }
           aliveFlags = bricks.map((bb) => bb.alive);
           if (prevY + ball.r <= b.y + 2 || prevY - ball.r >= b.y + b.h - 2) { ball.vy = -ball.vy; }
           else { ball.vx = -ball.vx; }
@@ -465,6 +490,70 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       gameRaf = requestAnimationFrame(gameLoop);
     }
     drawGame();
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  if (!reduceMotion) {
+    let progTicking = false;
+    const updateProg = () => {
+      progTicking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.documentElement.style.setProperty("--scrollp", max > 0 ? clamp(scrollY / max, 0, 1) : 0);
+    };
+    addEventListener("scroll", () => {
+      if (!progTicking) { progTicking = true; requestAnimationFrame(updateProg); }
+    }, { passive: true });
+    updateProg();
+  }
+
+  /* ---------- split-letter title reveals ---------- */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    document.querySelectorAll(".split-title").forEach((el) => {
+      const text = el.textContent.trim();
+      el.innerHTML = Array.from(text).map((ch, i) =>
+        ch === " " ? '<span style="transition-delay:' + (i * 35) + 'ms">&nbsp;</span>'
+                   : '<span style="transition-delay:' + (i * 35) + 'ms">' + ch + "</span>"
+      ).join("");
+      const sio = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { el.classList.add("in"); sio.disconnect(); }
+      }, { threshold: 0.35 });
+      sio.observe(el);
+    });
+  }
+
+  /* ---------- service row highlight follows scroll ---------- */
+  const serviceRows = document.querySelectorAll(".service-rows li");
+  if (serviceRows.length && "IntersectionObserver" in window && !reduceMotion) {
+    const svio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          serviceRows.forEach((r) => r.classList.toggle("active", r === e.target));
+        }
+      });
+    }, { rootMargin: "-42% 0px -52% 0px" });
+    serviceRows.forEach((r) => svio.observe(r));
+  }
+
+  /* ---------- project device parallax tilt ---------- */
+  const projRows = document.querySelectorAll(".project-row");
+  if (projRows.length && !reduceMotion) {
+    let projTicking = false;
+    const updateProj = () => {
+      projTicking = false;
+      const vh = innerHeight;
+      projRows.forEach((row) => {
+        const dev = row.querySelector(".device");
+        if (!dev) return;
+        const r = row.getBoundingClientRect();
+        const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.4), 0, 1);
+        const base = row.classList.contains("project-row-flip") ? -10 : 10;
+        dev.style.transform = `perspective(1000px) rotateY(${((1 - p) * base).toFixed(2)}deg) rotateX(2deg)`;
+      });
+    };
+    addEventListener("scroll", () => {
+      if (!projTicking) { projTicking = true; requestAnimationFrame(updateProj); }
+    }, { passive: true });
+    updateProj();
   }
 
   /* ---------- email button (if an email is configured) ---------- */
