@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="showcase.css" />
 <!--
   ============================================================
   ILYAS ARETE — "ADITHYA PORTFOLIO" style, same-to-same:
@@ -48,6 +49,7 @@
     <a href="#about" class="nav-link" data-spy="about">About</a>
     <a href="#services" class="nav-link" data-spy="services">Services</a>
     <a href="#projects" class="nav-link" data-spy="projects">Projects</a>
+    <a href="#arsenal" class="nav-link" data-spy="arsenal">Arsenal</a>
     <a href="#play" class="nav-link" data-spy="play">Play</a>
     <a href="#contact" class="nav-link" data-spy="contact">Contact</a>
   </nav>
@@ -191,6 +193,36 @@
     </article>
   </section>
 
+  <!-- ===== Arsenal: 10 live projects (added) ===== -->
+  <section class="arsenal" id="arsenal">
+    <div class="arsenal-head">
+      <p class="sec-kicker reveal"><span class="red-dot"></span> The Arsenal — 10 Live Builds</p>
+      <h2 class="arsenal-title reveal" data-delay="1">Click one.<br /><em>It actually works.</em></h2>
+      <p class="arsenal-sub reveal" data-delay="2">Encryption vaults, a music studio, a code playground, a photo editor, games, quizzes and data tools — ten complete products, zero install. Every card below is live right now.</p>
+      <div class="arsenal-tools reveal" data-delay="3">
+        <input id="arsenalSearch" type="search" placeholder="Search projects… (try &quot;music&quot; or &quot;exam&quot;)" aria-label="Search projects" />
+        <button class="fchip active" data-filter="all">All 10</button>
+        <button class="fchip" data-filter="flagship">⭐ Flagships</button>
+        <button class="fchip" data-filter="tools">🧰 Tools</button>
+        <button class="fchip" data-filter="study">🎓 Study</button>
+        <button class="fchip" data-filter="games">🕹️ Games</button>
+      </div>
+    </div>
+    <div class="arsenal-grid">
+      <article class="acard" data-cat="flagship tools" style="--g1:#059669;--g2:#65a30d"><span class="flag">⭐ FLAGSHIP</span><div class="ic">🔐</div><h3>CipherVault</h3><p>Real AES-256-GCM file &amp; text encryption in the browser (PBKDF2 ×210,000), a Caesar auto-cracker and a secret locker.</p><div class="atags"><span>AES-256</span><span>Web Crypto</span><span>Privacy</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/CipherVault/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/CipherVault" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="flagship games" style="--g1:#c026d3;--g2:#f59e0b"><span class="flag">⭐ FLAGSHIP</span><div class="ic">🎛️</div><h3>BeatForge</h3><p>A full music studio with zero audio files — synthesized drum sequencer, piano synth, live visualizer and jam recorder.</p><div class="atags"><span>WebAudio</span><span>Synthesizer</span><span>Sequencer</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/BeatForge/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/BeatForge" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="flagship tools" style="--g1:#0284c7;--g2:#6366f1"><span class="flag">⭐ FLAGSHIP</span><div class="ic">⚡</div><h3>CodeForge</h3><p>Live HTML/CSS/JS playground — syntax editors, sandboxed preview, real console bridge, templates and one-click export.</p><div class="atags"><span>Playground</span><span>CodeMirror</span><span>Live preview</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/CodeForge/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/CodeForge" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="flagship tools" style="--g1:#e11d48;--g2:#f59e0b"><span class="flag">⭐ FLAGSHIP</span><div class="ic">🖼️</div><h3>PixelForge</h3><p>Pro photo editor in a tab — 8 live filters, presets, transforms, RGB histogram, before/after compare and WebP export.</p><div class="atags"><span>Canvas</span><span>Photo editor</span><span>Private</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/PixelForge/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/PixelForge" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="tools flagship" style="--g1:#7c3aed;--g2:#0891b2"><div class="ic">⬇️</div><h3>LinkVault</h3><p>Universal link downloader — paste anything, with live progress, history and an optional yt-dlp server mode.</p><div class="atags"><span>Downloader</span><span>yt-dlp</span><span>Progress</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/LinkVault/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/LinkVault" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="tools" style="--g1:#0891b2;--g2:#059669"><div class="ic">🧰</div><h3>OmniTools</h3><p>12 tools in one private page — QR generator, password maker, converters, JSON formatter, EMI/BMI calculators and more.</p><div class="atags"><span>12-in-1</span><span>QR</span><span>Calculators</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/OmniTools/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/OmniTools" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="tools study" style="--g1:#6366f1;--g2:#22d3ee"><div class="ic">🌊</div><h3>FlowFocus</h3><p>Productivity OS — Pomodoro timer, drag-and-drop kanban, habit streaks, top-3 goals, notes and a weekly focus chart.</p><div class="atags"><span>Pomodoro</span><span>Kanban</span><span>Habits</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/FlowFocus/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/FlowFocus" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="study tools" style="--g1:#818cf8;--g2:#d97706"><span class="flag">NEW</span><div class="ic">🎓</div><h3>ExamLab</h3><p>Paste any study notes and get MCQs, flashcards and a timed scored quiz generated automatically. Made for exam season.</p><div class="atags"><span>Quiz generator</span><span>Flashcards</span><span>Study</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/ExamLab/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/ExamLab" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="tools study" style="--g1:#0891b2;--g2:#7c3aed"><span class="flag">NEW</span><div class="ic">📊</div><h3>DataLens</h3><p>Paste any CSV — get bar/line/pie/area charts, column statistics and auto insights (max, growth, correlations) instantly.</p><div class="atags"><span>CSV</span><span>Charts</span><span>Insights</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/DataLens/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/DataLens" target="_blank" rel="noopener">Code ↗</a></div></article>
+      <article class="acard" data-cat="games" style="--g1:#ec4899;--g2:#8b5cf6"><div class="ic">🕹️</div><h3>ArcadeZone</h3><p>Six mini-games in one arcade — Snake, Flappy, 2048, Memory Match, Breakout and Tic-Tac-Toe vs an unbeatable AI.</p><div class="atags"><span>6 games</span><span>Minimax AI</span><span>Canvas</span></div><div class="links"><a class="live" href="https://iliyasarete.github.io/ArcadeZone/" target="_blank" rel="noopener">▶ Live</a><a class="repo" href="https://github.com/iliyasarete/ArcadeZone" target="_blank" rel="noopener">Code ↗</a></div></article>
+    </div>
+    <p class="arsenal-empty" id="arsenalEmpty" style="display:none">No projects match that search — try “music”, “quiz” or “photo” 🔍</p>
+  </section>
+
   <!-- ===== Play: BREAK IT IF YOU CAN (breakout vs pixel text) ===== -->
   <section class="section play" id="play">
     <p class="sec-kicker sec-kicker-centre reveal"><span class="red-dot"></span> Interactive Arcade Showcase</p>
@@ -231,5 +263,6 @@
 
 <noscript><style>.intro{display:none!important}.hero-title-text,.hero-role,.hero-portrait,.hero-scroll{opacity:1!important;transform:none!important}</style></noscript>
 <script src="script.js"></script>
+<script src="showcase.js"></script>
 </body>
 </html>
