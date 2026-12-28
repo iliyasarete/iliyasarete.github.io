@@ -3,259 +3,219 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ilyas Arete — Explore My Portfolio</title>
-<meta name="description" content="Portfolio of Ilyas Arete (iliyasarete) — creative technologist turning visionary ideas into fearless, interactive digital experiences." />
-<meta name="theme-color" content="#0a0a0c" />
-<meta property="og:title" content="Ilyas Arete — Explore My Portfolio" />
-<meta property="og:description" content="Creative technologist. Websites, web apps and landing pages that refuse to be boring." />
+<title>Ilyas Arete — Portfolio</title>
+<meta name="description" content="Portfolio of Ilyas Arete (iliyasarete) — creative technologist building fearless, interactive digital experiences." />
+<meta name="theme-color" content="#050507" />
+<meta property="og:title" content="Ilyas Arete — Portfolio" />
+<meta property="og:description" content="Creative technologist. Websites and interactive experiences that refuse to be boring." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <!--
   ============================================================
-  ILYAS ARETE — portfolio in pure ECHO style (same-to-same):
-  glowing blob intro · EXPLORE MY PORTFOLIO silhouette hero ·
-  starry ABOUT ME · spotlight scene · scrolling typography ·
-  curved landing treadmill · WORKS '26 ring · stacked showcase ·
-  services · LET'S TALK.
-  EDIT: name/photo (assets/portrait.jpg) · timeline text ·
-  projects · email (script.js CONTACT_EMAIL)
+  ILYAS ARETE — "ADITHYA PORTFOLIO" style, same-to-same:
+  dot → ! → tumbling chrome letters ILYAS → morph to PORTFOLIO →
+  particle portrait hero → Intro + stack marquee → WHAT WE CAN DO →
+  FEATURED ENGINEERING → BREAK IT IF YOU CAN pixel breakout game →
+  LET'S BUILD INTELLIGENT contact.
+  EDIT: subtitle · about text · stack chips · services · projects ·
+  game text (script.js GAME_LINES) · email (script.js CONTACT_EMAIL)
   ============================================================
 -->
 </head>
 <body>
 
-<!-- ===== Intro: glowing word, wobbly blob outline draws itself around it ===== -->
-<div class="loader" id="loader" aria-hidden="true">
-  <div class="loader-blob">
-    <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <path class="loader-blob-path" d="M100,22 A84,84 0 0 1 158,42 A84,84 0 0 1 182,100 A88,88 0 0 1 162,162 A80,80 0 0 1 100,176 A86,86 0 0 1 39,161 A82,82 0 0 1 18,100 A84,84 0 0 1 41,39 A78,78 0 0 1 100,22 Z"/>
-    </svg>
-    <span class="loader-word"><span>I</span><span>L</span><span>Y</span><span>A</span><span>S</span><span>.</span></span>
+<!-- ===== Intro: dot → ! → tumbling letters → morph into PORTFOLIO ===== -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <span class="intro-dot"></span>
+    <span class="intro-bang">!</span>
+    <h2 class="intro-word">
+      <span class="intro-letter" style="--dx:-70px;--dy:-36px;--rr:-28deg">I</span><span class="intro-letter" style="--dx:-40px;--dy:34px;--rr:18deg">L</span><span class="intro-letter" style="--dx:50px;--dy:-42px;--rr:32deg">Y</span><span class="intro-letter" style="--dx:64px;--dy:26px;--rr:-20deg">A</span><span class="intro-letter" style="--dx:84px;--dy:-18px;--rr:24deg">S</span><span class="intro-letter intro-extra">O</span><span class="intro-letter intro-extra">L</span><span class="intro-letter intro-extra">I</span><span class="intro-letter intro-extra">O</span>
+    </h2>
+    <p class="intro-sub">Creative Technologist</p>
   </div>
-  <p class="loader-sub">explore my portfolio</p>
 </div>
 
-<!-- ===== Header (difference blend: inverts over cream/dark sections) ===== -->
+<!-- ===== Nav ===== -->
 <header class="site-header">
-  <a class="logo" href="#home" aria-label="Ilyas Arete — home">ILYAS<span class="logo-dot">.</span></a>
+  <a class="logo" href="#home" aria-label="Ilyas Arete — home">ILYAS ARETE</a>
   <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-    <a href="#home">Home</a>
-    <a href="#about">About Me</a>
-    <a href="#journey">Experience</a>
-    <a href="#landing">Landing Pages</a>
-    <a href="#showcase">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#home" class="nav-link active" data-spy="home">Home</a>
+    <a href="#about" class="nav-link" data-spy="about">About</a>
+    <a href="#services" class="nav-link" data-spy="services">Services</a>
+    <a href="#projects" class="nav-link" data-spy="projects">Projects</a>
+    <a href="#play" class="nav-link" data-spy="play">Play</a>
+    <a href="#contact" class="nav-link" data-spy="contact">Contact</a>
   </nav>
-  <a class="header-cta" href="https://github.com/iliyasarete" target="_blank" rel="noopener" aria-label="GitHub profile">GitHub ↗</a>
   <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <main>
-  <!-- ===== Hero: EXPLORE MY PORTFOLIO + silhouette ===== -->
-  <section class="explore-hero" id="home">
-    <h1 class="explore-title">
-      <span class="explore-line"><span class="explore-inner">EXPLORE&nbsp;MY</span></span>
-      <span class="explore-line"><span class="explore-inner explore-grad">PORTFOLIO</span></span>
+  <!-- ===== Hero: PORTFOLIO chrome + particle portrait ===== -->
+  <section class="hero" id="home">
+    <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+    <div class="hero-portrait-wrap" id="heroPortraitWrap" aria-hidden="true">
+      <img class="hero-portrait" src="assets/portrait.jpg" alt="" width="1024" height="1280" />
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-title-text">PORTFOLIO</span>
     </h1>
-    <div class="hero-person-wrap" id="heroPersonWrap" aria-hidden="true">
-      <img class="hero-person" src="assets/portrait.jpg" alt="" width="1024" height="1280" />
-    </div>
-    <p class="hero-corner hero-corner-l">Web Developer —<br />Based Everywhere</p>
-    <p class="hero-corner hero-corner-r">Creative Technologist<br />Scroll to explore ↓</p>
+    <p class="hero-role">Creative Technologist</p>
+    <p class="hero-scroll">Scroll ↓</p>
   </section>
 
-  <!-- ===== About Me: starry swirl background, tilting card ===== -->
-  <section class="about-star" id="about">
-    <svg class="star-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path d="M-20,120 C220,60 420,170 660,110 C900,50 1060,140 1220,90" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="7"/>
-      <path d="M-20,190 C240,130 460,240 700,180 C930,125 1080,210 1220,170" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/>
-      <path d="M-20,280 C260,210 500,330 740,270 C960,215 1090,300 1220,260" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="8"/>
-      <path d="M-20,370 C280,300 520,420 760,360 C980,305 1100,390 1220,350" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="6"/>
-      <path d="M-20,470 C300,400 540,520 780,460 C990,405 1110,490 1220,450" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="7"/>
-      <path d="M-20,570 C320,500 580,620 820,560 C1010,510 1120,590 1220,550" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/>
-      <path d="M-20,660 C340,590 620,700 860,645 C1030,605 1140,675 1220,640" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="8"/>
-      <path d="M170,150 c-26,-34 8,-72 44,-62 c32,9 36,46 10,60 c-20,11 -42,-1 -40,-20 c2,-16 20,-21 29,-10" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="7"/>
-      <path d="M880,120 c-30,-38 10,-82 50,-70 c36,10 40,52 12,68 c-22,12 -48,0 -46,-24 c2,-18 24,-24 34,-11" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="8"/>
-      <path d="M520,520 c-24,-32 8,-68 42,-58 c30,9 34,44 10,57 c-19,11 -40,0 -38,-20 c1,-15 20,-20 28,-9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/>
-      <path d="M1040,470 c-20,-28 7,-58 36,-49 c26,8 29,38 9,49 c-16,9 -34,0 -33,-17 c1,-13 17,-17 24,-8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
-      <g fill="#fff">
-        <circle cx="120" cy="120" r="3" opacity=".8"/><circle cx="300" cy="80" r="2.2" opacity=".6"/>
-        <circle cx="460" cy="150" r="2.6" opacity=".7"/><circle cx="640" cy="70" r="2" opacity=".5"/>
-        <circle cx="780" cy="180" r="3" opacity=".8"/><circle cx="960" cy="90" r="2.4" opacity=".6"/>
-        <circle cx="1080" cy="200" r="2.8" opacity=".75"/><circle cx="200" cy="330" r="2.2" opacity=".55"/>
-        <circle cx="420" cy="420" r="2.6" opacity=".65"/><circle cx="700" cy="460" r="2" opacity=".5"/>
-        <circle cx="920" cy="400" r="3" opacity=".8"/><circle cx="1120" cy="340" r="2.2" opacity=".6"/>
-        <circle cx="90" cy="540" r="2.6" opacity=".7"/><circle cx="340" cy="610" r="2" opacity=".5"/>
-        <circle cx="760" cy="620" r="2.8" opacity=".75"/><circle cx="1020" cy="600" r="2.2" opacity=".55"/>
-      </g>
-      <path d="M96,700 L108,520 L118,560 L130,486 L142,560 L154,524 L166,700 Z" fill="#000" opacity=".85"/>
-    </svg>
-
-    <div class="about-inner">
-      <div class="about-card" id="aboutCard">
-        <p class="about-kicker">About Me</p>
-        <h2>ABOUT<br />ME</h2>
-        <p>I’m <strong>Ilyas Arete</strong> — a creative technologist who turns visionary ideas into fearless, interactive digital experiences. I design and build fast, clean websites and web apps that people remember — and that keep working perfectly every single day.</p>
-        <p class="about-small">HTML · CSS · JavaScript · Responsive interfaces · Git &amp; GitHub · Performance</p>
+  <!-- ===== Intro (about) + stack marquee ===== -->
+  <section class="section intro-section" id="about">
+    <div class="intro-grid">
+      <h2 class="chrome-heading reveal">Intro</h2>
+      <div class="intro-card reveal" data-delay="1">
+        <p>I’m <strong>Ilyas Arete</strong> — a creative technologist turning visionary ideas into fearless, interactive digital experiences.</p>
+        <p>I design and build fast, clean websites and web applications that run reliably every day — not just demos that look good. Modern websites require more than pretty pictures: they demand deterministic behaviour, sub-second loads, accessible interfaces, and self-healing resilience.</p>
       </div>
     </div>
-  </section>
 
-  <!-- ===== Spotlight scene: beams + glowing figure (full-width dark panel) ===== -->
-  <section class="spot-section" id="spotlight">
-    <div class="spot-panel">
-      <div class="spotlight-scene" aria-hidden="true">
-        <svg viewBox="0 0 600 620">
-          <g class="beams">
-            <polygon class="beam b1" points="590,-30 250,620 90,620" />
-            <polygon class="beam b2" points="600,-30 365,620 255,620" />
-            <polygon class="beam b3" points="612,-30 475,620 385,620" />
-            <polygon class="beam b4" points="596,-30 565,620 505,620" />
-          </g>
-          <g class="spot-figure">
-            <g transform="translate(305 345) scale(1.3) translate(-305 -345)" fill="none" stroke="#ffffff" stroke-linecap="round">
-              <path d="M268,328 C300,302 332,288 358,292" stroke-width="18" />
-              <path d="M272,332 C262,360 255,385 252,408" stroke-width="13" />
-              <path d="M358,292 C352,330 348,370 346,408" stroke-width="16" />
-              <path d="M358,292 C368,328 376,368 380,408" stroke-width="15" />
-              <circle cx="252" cy="338" r="15" fill="#ffffff" stroke="none" />
-            </g>
-          </g>
-        </svg>
-      </div>
-      <p class="spot-top">Turning visionary ideas into fearless, interactive digital experiences</p>
-      <p class="spot-meta">Based in 2023 — Present</p>
-      <div class="spot-bottom">
-        <p class="spot-text">I design and build premium websites, interactive experiences and landing pages with motion, depth and measurable impact — for brands that refuse to look ordinary.</p>
-        <div class="spot-btns">
-          <a class="btn btn-white btn-pill" href="#showcase">Explore Work</a>
-          <a class="btn btn-outline-white btn-pill" href="#services">Services</a>
+    <p class="stack-label reveal">The Stack</p>
+    <div class="stack-marquee-wrap reveal" data-delay="1" aria-label="Skills">
+      <div class="stack-row" data-dir="left">
+        <div class="stack-row-inner">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span><span>Motion &amp; Interaction</span><span>Creative Coding</span><span>Git &amp; GitHub</span><span>Performance</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span><span>Motion &amp; Interaction</span><span>Creative Coding</span><span>Git &amp; GitHub</span><span>Performance</span>
         </div>
       </div>
-      <p class="spot-foot">Designed &amp; built by Ilyas Arete</p>
-    </div>
-  </section>
-
-  <!-- ===== Journey: giant rows slide past each other on scroll ===== -->
-  <section class="type-band" id="journey">
-    <div class="type-row type-outline" data-speed="-0.38" aria-hidden="true">CREATIVE TECHNOLOGIST — CREATIVE TECHNOLOGIST —&nbsp;</div>
-    <div class="type-row type-solid" data-speed="0.24" aria-hidden="true">WHERE I’VE BEEN · 2023 → PRESENT · WHERE I’VE BEEN ·&nbsp;</div>
-    <div class="journey-inner">
-      <h2 class="journey-title">WHERE I’VE BEEN</h2>
-      <ul class="timeline">
-        <li class="reveal"><span class="tl-year">2023</span><div><h3>Self-Taught Foundations</h3><p>HTML, CSS and JavaScript — one late night and one broken layout at a time.</p></div></li>
-        <li class="reveal" data-delay="1"><span class="tl-year">2024</span><div><h3>Building Real Interfaces</h3><p>Responsive websites and web apps, shipped and tested on real devices.</p></div></li>
-        <li class="reveal" data-delay="2"><span class="tl-year">2025</span><div><h3>Creative Technologist</h3><p>Interactive experiences, motion and landing pages that refuse to be boring.</p></div></li>
-        <li class="reveal" data-delay="3"><span class="tl-year">Present</span><div><h3>Building For The Web</h3><p>Premium websites for people with visionary ideas — and the guts to ship them.</p></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== Landing Pages: curved treadmill (video 3 signature) ===== -->
-  <section class="curve-section" id="landing">
-    <p class="curve-kicker">Featured Project</p>
-    <div class="curve-stage" id="curveStage" aria-label="Curved scrolling showcase of landing page projects">
-      <div class="curve-track" id="curveTrack">
-        <div class="curve-card cc1"><span class="curve-word">ECHO.</span><span class="curve-sub">landing page</span></div>
-        <div class="curve-card cc2"><span class="curve-word">SHOP</span><span class="curve-sub">e-commerce</span></div>
-        <div class="curve-card cc3"><span class="curve-word">portfolio</span><span class="curve-sub">personal site</span></div>
-        <div class="curve-card cc4"><span class="curve-word">DASH</span><span class="curve-sub">admin panel</span></div>
-        <div class="curve-card cc5"><span class="curve-word">BOT ✓</span><span class="curve-sub">daily reports</span></div>
-        <div class="curve-card cc6"><span class="curve-word">APP</span><span class="curve-sub">mobile-first</span></div>
+      <div class="stack-row" data-dir="right">
+        <div class="stack-row-inner">
+          <span>UI Design</span><span>Accessibility</span><span>Prototyping</span><span>Web Apps</span><span>Landing Pages</span><span>E-Commerce</span><span>Dashboards</span><span>Automation</span>
+          <span>UI Design</span><span>Accessibility</span><span>Prototyping</span><span>Web Apps</span><span>Landing Pages</span><span>E-Commerce</span><span>Dashboards</span><span>Automation</span>
+        </div>
       </div>
-      <div class="curve-fade curve-fade-l" aria-hidden="true"></div>
-      <div class="curve-fade curve-fade-r" aria-hidden="true"></div>
-    </div>
-    <p class="curve-title">LANDING PAGES</p>
-  </section>
-
-  <!-- ===== Works ’26: cards in a tilted 3D plane, orbiting the centre ===== -->
-  <section class="works-section" id="works">
-    <div class="ring3d-stage" id="ringStage" aria-label="Showcase of project types rotating in 3D">
-      <div class="ring3d-plane">
-        <a class="ring3d-card rc1" style="--a:0deg" href="#showcase"><span>Landing<br />Pages</span></a>
-        <a class="ring3d-card rc2" style="--a:60deg" href="#showcase"><span>Web<br />Apps</span></a>
-        <a class="ring3d-card rc3" style="--a:120deg" href="#showcase"><span>E-Commerce</span></a>
-        <a class="ring3d-card rc4" style="--a:180deg" href="#showcase"><span>Dash-<br />boards</span></a>
-        <a class="ring3d-card rc5" style="--a:240deg" href="#showcase"><span>Auto-<br />mation</span></a>
-        <a class="ring3d-card rc6" style="--a:300deg" href="#showcase"><span>This<br />Site</span></a>
+      <div class="stack-row" data-dir="left">
+        <div class="stack-row-inner">
+          <span>Clean Code</span><span>SEO Basics</span><span>OG &amp; Social Cards</span><span>Forms &amp; APIs</span><span>Canvas &amp; Games</span><span>Scroll Experiences</span><span>Dark UI</span><span>Grid Systems</span>
+          <span>Clean Code</span><span>SEO Basics</span><span>OG &amp; Social Cards</span><span>Forms &amp; APIs</span><span>Canvas &amp; Games</span><span>Scroll Experiences</span><span>Dark UI</span><span>Grid Systems</span>
+        </div>
       </div>
-      <span class="ring-centre">WORKS<br />’26</span>
-    </div>
-    <p class="ring-hint">Hover to freeze the spin ↻</p>
-  </section>
-
-  <!-- ===== Showcase: stacked browser cards, scrubbed by scroll ===== -->
-  <section class="showcase" id="showcase">
-    <div class="showcase-sticky">
-      <div class="stack-title" aria-live="polite">
-        <p class="stack-kicker">Selected Work</p>
-        <h2 id="stackTitle">Responsive Web Application</h2>
-        <p id="stackDesc">An intuitive, responsive interface for visitors and administrators — one codebase, every screen.</p>
-        <p class="stack-index"><span id="stackIndex">01</span> / 06</p>
-      </div>
-
-      <div class="stack-cards" id="stackCards">
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.iliyasarete.github.io</span></div>
-            <div class="stack-visual sv-app"><span class="stack-word">APP</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">Responsive Web Application</p>
-        </article>
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>shop.iliyasarete.github.io</span></div>
-            <div class="stack-visual sv-shop"><span class="stack-word">SHOP</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">E-Commerce Platform</p>
-        </article>
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>admin.iliyasarete.github.io</span></div>
-            <div class="stack-visual sv-dash"><span class="stack-word">DASH</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">Admin Dashboard</p>
-        </article>
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>ilyasarete.github.io</span></div>
-            <div class="stack-visual sv-port"><span class="stack-word stack-word-hand">portfolio</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">Portfolio Website</p>
-        </article>
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>bot.iliyasarete.github.io</span></div>
-            <div class="stack-visual sv-bot"><span class="stack-word">BOT ✓</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">Daily Reporting Bot</p>
-        </article>
-        <article class="stack-card">
-          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>pages.iliyasarete.github.io</span></div>
-            <div class="stack-visual sv-land"><span class="stack-word">LANDING</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
-          <p class="stack-cap">Landing Pages</p>
-        </article>
-      </div>
-
-      <p class="stack-hint">Scroll — the showcase moves with you</p>
     </div>
   </section>
 
-  <!-- ===== Services ===== -->
-  <section class="services" id="services">
-    <p class="sec-kicker reveal">The Services We Provide</p>
-    <h2 class="services-title reveal" data-delay="1">Services</h2>
-    <ul class="service-list">
-      <li class="reveal"><span class="sv-num">01</span><div><h3>Websites That Convert</h3><p>Fast, beautiful, responsive websites designed to turn visitors into customers.</p></div><span class="sv-arrow">↗</span></li>
-      <li class="reveal" data-delay="1"><span class="sv-num">02</span><div><h3>Web Applications</h3><p>Dashboards, e-commerce and tools — clean code, honest tech, shipped to production.</p></div><span class="sv-arrow">↗</span></li>
-      <li class="reveal" data-delay="2"><span class="sv-num">03</span><div><h3>Landing Pages &amp; Interactive Experiences</h3><p>Motion, depth and personality — pages people actually remember (and want to touch).</p></div><span class="sv-arrow">↗</span></li>
+  <!-- ===== Services: WHAT WE CAN DO ===== -->
+  <section class="section services" id="services">
+    <h2 class="services-title reveal">What We<br />Can Do</h2>
+    <ul class="service-rows">
+      <li class="reveal"><span class="sv-num">01</span><h3>Websites &amp; Landing Pages</h3><span class="sv-arrow">↘</span></li>
+      <li class="reveal" data-delay="1"><span class="sv-num">02</span><h3>Web Applications &amp; Dashboards</h3><span class="sv-arrow">↘</span></li>
+      <li class="reveal" data-delay="1"><span class="sv-num">03</span><h3>Interactive &amp; Creative Experiences</h3><span class="sv-arrow">↘</span></li>
+      <li class="reveal" data-delay="2"><span class="sv-num">04</span><h3>E-Commerce &amp; Production Systems</h3><span class="sv-arrow">↘</span></li>
+      <li class="reveal" data-delay="2"><span class="sv-num">05</span><h3>Motion, Performance &amp; Accessibility</h3><span class="sv-arrow">↘</span></li>
     </ul>
-    <a class="services-cta reveal" href="#contact">Let’s build yours ↗</a>
   </section>
 
-  <!-- ===== Finale: LET'S TALK ===== -->
+  <!-- ===== Featured Engineering (projects) ===== -->
+  <section class="section projects" id="projects">
+    <p class="sec-kicker reveal"><span class="red-dot"></span> Production Systems</p>
+    <h2 class="projects-title reveal" data-delay="1">Featured<br />Engineering</h2>
+
+    <article class="project-row reveal">
+      <div class="project-text">
+        <p class="proj-index">/ 01 — Web Apps</p>
+        <h3>Responsive<br /><em>Web Application</em></h3>
+        <p class="proj-sub">Fast, responsive interfaces for every screen.</p>
+        <p class="proj-desc">An intuitive web application for visitors and administrators — one codebase that stays beautiful and usable from phone to desktop, with clean code underneath.</p>
+        <a class="proj-link" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View Code ↗</a>
+      </div>
+      <div class="project-visual pv-app" aria-hidden="true">
+        <div class="device"><div class="device-bar"><i></i><i></i><i></i><span>app.iliyasarete.github.io</span></div>
+          <div class="device-body"><span class="dev-title">DASHBOARD</span><span class="dev-line w70"></span><span class="dev-line w45"></span><span class="dev-block"></span></div></div>
+      </div>
+    </article>
+
+    <article class="project-row project-row-flip reveal">
+      <div class="project-text">
+        <p class="proj-index">/ 02 — E-Commerce</p>
+        <h3>E-Commerce<br /><em>Platform</em></h3>
+        <p class="proj-sub">From browsing to buying, without friction.</p>
+        <p class="proj-desc">A daily-use storefront experience with products, cart and checkout — designed to convert, built to run reliably every day.</p>
+        <a class="proj-link" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View Code ↗</a>
+      </div>
+      <div class="project-visual pv-shop" aria-hidden="true">
+        <div class="device"><div class="device-bar"><i></i><i></i><i></i><span>shop.iliyasarete.github.io</span></div>
+          <div class="device-body"><span class="dev-title">SHOP</span><span class="dev-line w70"></span><span class="dev-line w45"></span><span class="dev-block"></span></div></div>
+      </div>
+    </article>
+
+    <article class="project-row reveal">
+      <div class="project-text">
+        <p class="proj-index">/ 03 — Dashboards</p>
+        <h3>Admin<br /><em>Dashboard</em></h3>
+        <p class="proj-sub">One screen. Total control.</p>
+        <p class="proj-desc">A single-screen overview for managing content, users and day-to-day operations — dense information, zero clutter.</p>
+        <a class="proj-link" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View Code ↗</a>
+      </div>
+      <div class="project-visual pv-dash" aria-hidden="true">
+        <div class="device"><div class="device-bar"><i></i><i></i><i></i><span>admin.iliyasarete.github.io</span></div>
+          <div class="device-body"><span class="dev-title">ADMIN</span><span class="dev-line w70"></span><span class="dev-line w45"></span><span class="dev-block"></span></div></div>
+      </div>
+    </article>
+
+    <article class="project-row project-row-flip reveal">
+      <div class="project-text">
+        <p class="proj-index">/ 04 — Automation</p>
+        <h3>Daily Reporting<br /><em>Bot</em></h3>
+        <p class="proj-sub">Your morning summary, on autopilot.</p>
+        <p class="proj-desc">Collects data from multiple sources and delivers an automatic daily summary every morning — reliable, deterministic, boring in the best way.</p>
+        <a class="proj-link" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View Code ↗</a>
+      </div>
+      <div class="project-visual pv-bot" aria-hidden="true">
+        <div class="device"><div class="device-bar"><i></i><i></i><i></i><span>bot.iliyasarete.github.io</span></div>
+          <div class="device-body"><span class="dev-title">BOT ✓</span><span class="dev-line w70"></span><span class="dev-line w45"></span><span class="dev-block"></span></div></div>
+      </div>
+    </article>
+
+    <article class="project-row reveal">
+      <div class="project-text">
+        <p class="proj-index">/ 05 — This Site</p>
+        <h3>Portfolio<br /><em>Website</em></h3>
+        <p class="proj-sub">The site you are looking at right now.</p>
+        <p class="proj-desc">A dark, chrome-and-particle portfolio with a morphing intro, a playable breakout game, and zero boring pages.</p>
+        <a class="proj-link" href="https://github.com/iliyasarete" target="_blank" rel="noopener">View Code ↗</a>
+      </div>
+      <div class="project-visual pv-port" aria-hidden="true">
+        <div class="device"><div class="device-bar"><i></i><i></i><i></i><span>ilyasarete.github.io</span></div>
+          <div class="device-body"><span class="dev-title">PORTFOLIO</span><span class="dev-line w70"></span><span class="dev-line w45"></span><span class="dev-block"></span></div></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== Play: BREAK IT IF YOU CAN (breakout vs pixel text) ===== -->
+  <section class="section play" id="play">
+    <p class="sec-kicker sec-kicker-centre reveal"><span class="red-dot"></span> Interactive Arcade Showcase</p>
+    <h2 class="play-title reveal" data-delay="1">BREAK IT IF YOU CAN</h2>
+    <p class="play-sub reveal" data-delay="2">Break the barrier. Autonomous, resilient systems. Move your mouse or use arrow keys to control the paddle.</p>
+
+    <div class="game-panel reveal" data-delay="2">
+      <div class="game-head">
+        <span class="game-label">Destructible 5×7 ASCII Bitmap Font Matrix</span>
+        <span class="game-balls">Balls <span class="ball-dots" id="ballDots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      </div>
+      <canvas id="gameCanvas" tabindex="0" aria-label="Breakout game: bounce the red ball with the paddle to smash the pixel letters AI THAT SHIPS"></canvas>
+      <p class="game-hint">Click the game, then move your mouse — or use ← → arrow keys</p>
+    </div>
+  </section>
+
+  <!-- ===== Contact finale ===== -->
   <section class="finale" id="contact">
-    <h2 class="finale-title" aria-label="Let’s talk">
-      <span class="fin-line"><span class="fin-inner"><span>L</span><span>E</span><span>T</span><span>’</span><span>S</span><span class="fin-space"></span><span>T</span><span>A</span><span>L</span><span>K</span></span></span>
+    <p class="avail-pill reveal"><span class="avail-dot"></span> Available for projects &amp; collaborations</p>
+    <h2 class="finale-title">
+      <span class="fin-line"><span class="fin-inner fin-chrome">LET’S BUILD</span></span>
+      <span class="fin-line"><span class="fin-inner fin-fire">INTELLIGENT</span></span>
+      <span class="fin-line"><span class="fin-inner fin-chrome">SYSTEMS</span></span>
     </h2>
-    <p class="finale-sub reveal">Have a visionary idea? Let’s make it interactive.</p>
+    <p class="finale-sub reveal">Have a visionary idea? Let’s make it interactive — and ship it.</p>
     <div class="finale-btns reveal" data-delay="1">
       <a class="fin-pill" href="https://github.com/iliyasarete" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="fin-pill fin-pill-white" id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hi to Ilyas ↗</a>
@@ -263,12 +223,13 @@
     </div>
     <div class="finale-foot">
       <span>© <span id="year">2026</span> Ilyas Arete</span>
-      <span>Explore my portfolio — no boring websites</span>
+      <span>Portfolio — no boring websites</span>
       <span>iliyasarete.github.io</span>
     </div>
   </section>
 </main>
 
+<noscript><style>.intro{display:none!important}.hero-title-text,.hero-role,.hero-portrait,.hero-scroll{opacity:1!important;transform:none!important}</style></noscript>
 <script src="script.js"></script>
 </body>
 </html>

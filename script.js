@@ -1,5 +1,6 @@
-/* Ilyas Arete — pure ECHO portfolio
-   EDIT: put your email below and the finale button becomes a mailto link. */
+/* Ilyas Arete — "ADITHYA PORTFOLIO" style, same-to-same.
+   EDIT: put your email below and the finale button becomes a mailto link.
+   Game text (breakout bricks) is GAME_LINES near the bottom. */
 const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link to GitHub instead
 
 (function () {
@@ -7,12 +8,44 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  /* ---------- loader ---------- */
-  const loader = document.getElementById("loader");
-  const hideLoader = () => { if (loader) loader.classList.add("done"); };
-  window.addEventListener("load", () => setTimeout(hideLoader, 1700));
-  setTimeout(hideLoader, 4000);
-  if (loader) loader.addEventListener("click", hideLoader);
+  /* ---------- intro: dot → ! → letters → morph to PORTFOLIO ---------- */
+  const intro = document.getElementById("intro");
+  const introLetters = intro ? Array.from(intro.querySelectorAll(".intro-letter")) : [];
+  const TARGET = "PORTFOLIO";
+  let morphTimers = [], introDone = false;
+  const later = (fn, ms) => { morphTimers.push(setTimeout(fn, ms)); };
+  function finishIntroInstantly() {
+    morphTimers.forEach(clearTimeout); morphTimers = [];
+    introLetters.forEach((el, i) => {
+      el.style.animation = "none";
+      el.textContent = TARGET[i] || el.textContent;
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.classList.remove("flip");
+    });
+    if (intro) intro.classList.add("done");
+    introDone = true;
+  }
+  function morphStep(i) {
+    if (i > 8 || introDone) return;
+    const el = introLetters[i];
+    if (!el) return;
+    if (i < 5) {
+      el.style.animation = "none";
+      el.classList.add("flip");
+      later(() => { el.textContent = TARGET[i]; el.classList.remove("flip"); }, 190);
+    } else {
+      later(() => { el.style.opacity = "1"; el.style.transform = "scale(1)"; }, 60);
+    }
+    later(() => morphStep(i + 1), 260);
+  }
+  if (intro && !reduceMotion) {
+    later(() => morphStep(0), 2600);
+    intro.addEventListener("click", finishIntroInstantly);
+  }
+  const hideIntro = () => { if (intro) intro.classList.add("done"); introDone = true; morphTimers.forEach(clearTimeout); };
+  window.addEventListener("load", () => setTimeout(hideIntro, 4950));
+  setTimeout(hideIntro, 6500);
 
   /* ---------- year ---------- */
   const yearEl = document.getElementById("year");
@@ -34,6 +67,22 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     }));
   }
 
+  /* ---------- scrollspy: active nav link (red) follows sections ---------- */
+  const spyLinks = document.querySelectorAll(".nav-link[data-spy]");
+  if ("IntersectionObserver" in window && spyLinks.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          spyLinks.forEach((l) => l.classList.toggle("active", l.dataset.spy === e.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["home", "about", "services", "projects", "play", "contact"].forEach((id) => {
+      const s = document.getElementById(id);
+      if (s) spy.observe(s);
+    });
+  }
+
   /* ---------- reveal on scroll ---------- */
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
@@ -45,40 +94,71 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- hero parallax: silhouette drifts slower than the title ---------- */
-  const heroPerson = document.getElementById("heroPersonWrap");
-  const heroTitle = document.querySelector(".explore-title");
+  /* ---------- hero parallax + particle portrait ---------- */
   const heroSection = document.getElementById("home");
-  if (!reduceMotion && heroPerson && heroSection) {
+  const heroPortraitWrap = document.getElementById("heroPortraitWrap");
+  if (!reduceMotion && heroSection && heroPortraitWrap) {
     let heroTicking = false;
     const updateHero = () => {
       heroTicking = false;
       const p = clamp(scrollY / Math.max(innerHeight, 1), 0, 1);
-      heroPerson.style.transform = `translateX(-50%) translateY(${(p * 56).toFixed(1)}px)`;
-      if (heroTitle) heroTitle.style.transform = `translateY(${(-p * 34).toFixed(1)}px)`;
+      heroPortraitWrap.style.transform = `translateX(-50%) translateY(${(p * 48).toFixed(1)}px)`;
     };
     addEventListener("scroll", () => {
       if (!heroTicking) { heroTicking = true; requestAnimationFrame(updateHero); }
     }, { passive: true });
   }
 
-  /* ---------- about card tilt, scrubbed by scroll ---------- */
-  const aboutSection = document.getElementById("about");
-  const aboutCard = document.getElementById("aboutCard");
-  if (!reduceMotion && aboutSection && aboutCard) {
-    let aboutTicking = false;
-    const updateAbout = () => {
-      aboutTicking = false;
-      const r = aboutSection.getBoundingClientRect();
-      const vh = innerHeight;
-      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3), 0, 1);
-      const rx = (1 - p) * 15, ry = (1 - p) * -6;
-      aboutCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${(0.965 + p * 0.035).toFixed(3)})`;
-    };
-    addEventListener("scroll", () => {
-      if (!aboutTicking) { aboutTicking = true; requestAnimationFrame(updateAbout); }
-    }, { passive: true });
-    updateAbout();
+  const particlesCanvas = document.getElementById("heroParticles");
+  if (particlesCanvas && heroSection && !reduceMotion) {
+    const ctx = particlesCanvas.getContext("2d");
+    let PW = 0, PH = 0, parts = [], pVisible = false, pStart = 0, pRaf = null;
+    const P_COUNT = 170;
+    function seedParticles() {
+      parts = [];
+      const cx = PW * 0.5, cy = PH * 0.52, rx = PW * 0.20, ry = PH * 0.30;
+      for (let i = 0; i < P_COUNT; i++) {
+        const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random());
+        parts.push({
+          sx: Math.random() * PW, sy: Math.random() * PH,
+          tx: cx + Math.cos(a) * rx * rr, ty: cy + Math.sin(a) * ry * rr,
+          r: 0.8 + Math.random() * 1.8, ph: Math.random() * Math.PI * 2, dl: Math.random() * 700
+        });
+      }
+    }
+    function sizeParticles() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      PW = heroSection.clientWidth; PH = heroSection.clientHeight;
+      particlesCanvas.width = PW * dpr; particlesCanvas.height = PH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedParticles();
+    }
+    sizeParticles();
+    addEventListener("resize", sizeParticles);
+    function particleFrame(now) {
+      if (!pVisible) { pRaf = null; return; }
+      ctx.clearRect(0, 0, PW, PH);
+      const t = now - pStart;
+      for (const pt of parts) {
+        let lp = clamp((t - pt.dl) / 1800, 0, 1);
+        const e = 1 - Math.pow(1 - lp, 3);
+        const drift = lp >= 1 ? Math.sin(now / 900 + pt.ph) * 4 : 0;
+        const x = pt.sx + (pt.tx - pt.sx) * e;
+        const y = pt.sy + (pt.ty - pt.sy) * e + drift;
+        const tw = 0.3 + 0.7 * Math.abs(Math.sin(now / 650 + pt.ph));
+        ctx.globalAlpha = lp * tw;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(x, y, pt.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      pRaf = requestAnimationFrame(particleFrame);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        pVisible = entries[0].isIntersecting;
+        if (pVisible && !pRaf) { if (!pStart) pStart = performance.now() + 4800; pRaf = requestAnimationFrame(particleFrame); }
+      }, { threshold: 0.1 }).observe(heroSection);
+    }
   }
 
   /* ---------- scrolling typography rows ---------- */
@@ -100,45 +180,6 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       if (!typeTicking) { typeTicking = true; requestAnimationFrame(updateType); }
     }, { passive: true });
     updateType();
-  }
-
-  /* ---------- curved landing-pages treadmill ---------- */
-  const curveStage = document.getElementById("curveStage");
-  const curveTrack = document.getElementById("curveTrack");
-  if (curveStage && curveTrack && !reduceMotion) {
-    curveTrack.innerHTML += curveTrack.innerHTML;
-    const curveCards = Array.from(curveTrack.children);
-    const UNIQUE = 6, GAP = 34, SPEED = 0.045;
-    let curveOffset = 0, curveHover = false, curveVisible = false, curveLast = null, curveSp = 0;
-    const measureCurve = () => { curveSp = (curveCards[0] ? curveCards[0].offsetWidth : 300) + GAP; };
-    measureCurve();
-    addEventListener("resize", measureCurve);
-    curveStage.addEventListener("mouseenter", () => { curveHover = true; });
-    curveStage.addEventListener("mouseleave", () => { curveHover = false; });
-    curveStage.addEventListener("pointerdown", () => { curveHover = true; });
-    addEventListener("pointerup", () => { curveHover = false; });
-    const renderCurve = () => {
-      const loopW = curveSp * UNIQUE;
-      curveCards.forEach((card, i) => {
-        let rel = (((i * curveSp - curveOffset) % loopW) + loopW) % loopW;
-        if (rel > loopW / 2) rel -= loopW;
-        const z = -(rel * rel) * 0.0011;
-        const ry = clamp(rel * -0.055, -62, 62);
-        card.style.transform = `translateX(${rel.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
-        card.style.opacity = Math.abs(rel) > 780 ? 0 : 1;
-      });
-    };
-    const curveTick = (ts) => {
-      if (curveLast != null && curveVisible && !curveHover) curveOffset += (ts - curveLast) * SPEED;
-      curveLast = ts;
-      renderCurve();
-      requestAnimationFrame(curveTick);
-    };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => { curveVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(curveStage);
-    } else { curveVisible = true; }
-    renderCurve();
-    requestAnimationFrame(curveTick);
   }
 
   /* ---------- showcase: stacked browser cards, scrubbed by scroll ---------- */
@@ -190,7 +231,7 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     updateStack();
   }
 
-  /* ---------- finale: LET'S TALK letters rise in ---------- */
+  /* ---------- finale letters rise in ---------- */
   const finale = document.getElementById("contact");
   if (finale) {
     if ("IntersectionObserver" in window && !reduceMotion) {
@@ -201,6 +242,223 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     } else {
       finale.classList.add("in");
     }
+  }
+
+  /* ==========================================================
+     PLAY — breakout vs destructible 5×7 pixel text
+     ========================================================== */
+  const GAME_LINES = ["AI THAT", "SHIPS"];
+  const FONT = {
+    A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    I: ["01110", "00100", "00100", "00100", "00100", "00100", "01110"],
+    T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]
+  };
+  const gameCanvas = document.getElementById("gameCanvas");
+  if (gameCanvas && !reduceMotion) {
+    const gctx = gameCanvas.getContext("2d");
+    const ballDots = document.getElementById("ballDots");
+    let GW = 0, GH = 0, bricks = [], aliveFlags = null;
+    let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7, attached: true };
+    let paddle = { x: 0, w: 120, h: 10, y: 0 };
+    let lives = 3, gameVisible = false, gameRaf = null, gameLast = null, serveTimer = null;
+    const keys = new Set();
+    const BALL_SPEED = 350;
+
+    function buildBricks() {
+      const cell = clamp(Math.floor((GW * 0.86) / 41), 6, 16);
+      const pitch = cell, sq = Math.max(3, cell * 0.8);
+      const lineH = 7 * pitch + pitch * 2.2;
+      const totalH = lineH * GAME_LINES.length - pitch * 2.2;
+      let startY = Math.max(26, (GH * 0.42 - totalH / 2));
+      bricks = [];
+      GAME_LINES.forEach((line, li) => {
+        const lineW = line.length * 5 * pitch + (line.length - 1) * pitch * 0.9;
+        let x = (GW - lineW) / 2;
+        const y0 = startY + li * lineH;
+        for (const ch of line) {
+          const glyph = FONT[ch] || FONT[" "];
+          glyph.forEach((row, ry) => {
+            for (let cx = 0; cx < 5; cx++) {
+              if (row[cx] === "1") {
+                bricks.push({ x: x + cx * pitch + (pitch - sq) / 2, y: y0 + ry * pitch + (pitch - sq) / 2, w: sq, h: sq, alive: true });
+              }
+            }
+          });
+          x += 5 * pitch + pitch * 0.9;
+        }
+      });
+      if (aliveFlags && aliveFlags.length === bricks.length) {
+        bricks.forEach((b, i) => { b.alive = aliveFlags[i]; });
+      }
+    }
+    function resetBall() {
+      ball.attached = true;
+      ball.vx = 0; ball.vy = 0;
+      ball.x = paddle.x + paddle.w / 2;
+      ball.y = paddle.y - ball.r - 2;
+    }
+    function serve() {
+      if (!ball.attached) return;
+      ball.attached = false;
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      ball.vx = dir * BALL_SPEED * 0.55;
+      ball.vy = -BALL_SPEED * 0.835;
+    }
+    function updateBallDots() {
+      if (!ballDots) return;
+      Array.from(ballDots.children).forEach((d, i) => d.classList.toggle("off", i >= lives));
+    }
+    function resizeGame() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      GW = gameCanvas.clientWidth; GH = gameCanvas.clientHeight;
+      if (!GW || !GH) return;
+      gameCanvas.width = GW * dpr; gameCanvas.height = GH * dpr;
+      gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paddle.w = clamp(GW * 0.16, 84, 150);
+      paddle.y = GH - 30;
+      paddle.x = clamp(paddle.x || (GW - paddle.w) / 2, 6, Math.max(GW - paddle.w - 6, 6));
+      aliveFlags = bricks.length ? bricks.map((b) => b.alive) : aliveFlags;
+      buildBricks();
+      if (ball.attached) resetBall();
+    }
+    function drawGame() {
+      gctx.clearRect(0, 0, GW, GH);
+      // bricks
+      gctx.fillStyle = "#f2f5ff";
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        gctx.fillRect(b.x, b.y, b.w, b.h);
+      }
+      // paddle
+      const grad = gctx.createLinearGradient(paddle.x, 0, paddle.x + paddle.w, 0);
+      grad.addColorStop(0, "#ff3b30"); grad.addColorStop(0.6, "#ff6a3d"); grad.addColorStop(1, "#ffb03d");
+      gctx.fillStyle = grad;
+      gctx.beginPath();
+      if (gctx.roundRect) gctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 5); else gctx.rect(paddle.x, paddle.y, paddle.w, paddle.h);
+      gctx.fill();
+      // ball
+      const bg = gctx.createRadialGradient(ball.x - 2, ball.y - 2, 1, ball.x, ball.y, ball.r * 2.2);
+      bg.addColorStop(0, "rgba(255,120,90,.85)");
+      bg.addColorStop(0.35, "rgba(255,59,48,.45)");
+      bg.addColorStop(1, "rgba(255,59,48,0)");
+      gctx.fillStyle = bg;
+      gctx.beginPath(); gctx.arc(ball.x, ball.y, ball.r * 2.2, 0, Math.PI * 2); gctx.fill();
+      gctx.fillStyle = "#ff3b30";
+      gctx.beginPath(); gctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); gctx.fill();
+    }
+    function stepGame(dt) {
+      // keyboard paddle
+      const keySpeed = 620 * dt;
+      if (keys.has("ArrowLeft")) paddle.x -= keySpeed;
+      if (keys.has("ArrowRight")) paddle.x += keySpeed;
+      paddle.x = clamp(paddle.x, 6, Math.max(GW - paddle.w - 6, 6));
+
+      if (ball.attached) {
+        ball.x = paddle.x + paddle.w / 2;
+        ball.y = paddle.y - ball.r - 2;
+        return;
+      }
+      const prevX = ball.x, prevY = ball.y;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+      // walls
+      if (ball.x - ball.r < 4) { ball.x = ball.r + 4; ball.vx = Math.abs(ball.vx); }
+      if (ball.x + ball.r > GW - 4) { ball.x = GW - ball.r - 4; ball.vx = -Math.abs(ball.vx); }
+      if (ball.y - ball.r < 4) { ball.y = ball.r + 4; ball.vy = Math.abs(ball.vy); }
+      // paddle
+      if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
+          ball.x >= paddle.x - ball.r && ball.x <= paddle.x + paddle.w + ball.r) {
+        const rel = clamp((ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2), -1, 1);
+        const ang = rel * 1.05;
+        const sp = Math.hypot(ball.vx, ball.vy) || BALL_SPEED;
+        ball.vx = Math.sin(ang) * sp;
+        ball.vy = -Math.cos(ang) * sp;
+        ball.y = paddle.y - ball.r - 1;
+      }
+      // bricks
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        const nx = clamp(ball.x, b.x, b.x + b.w);
+        const ny = clamp(ball.y, b.y, b.y + b.h);
+        const dx = ball.x - nx, dy = ball.y - ny;
+        if (dx * dx + dy * dy <= ball.r * ball.r) {
+          b.alive = false;
+          aliveFlags = bricks.map((bb) => bb.alive);
+          if (prevY + ball.r <= b.y + 2 || prevY - ball.r >= b.y + b.h - 2) { ball.vy = -ball.vy; }
+          else { ball.vx = -ball.vx; }
+          break;
+        }
+      }
+      if (bricks.every((b) => !b.alive)) {
+        lives = 3; updateBallDots();
+        buildBricks();
+        resetBall();
+        serveTimer = setTimeout(serve, 800);
+        return;
+      }
+      // lost ball
+      if (ball.y - ball.r > GH) {
+        lives--;
+        updateBallDots();
+        if (lives <= 0) { lives = 3; updateBallDots(); buildBricks(); }
+        resetBall();
+        serveTimer = setTimeout(serve, 750);
+      }
+    }
+    function gameLoop(ts) {
+      if (!gameVisible) { gameRaf = null; gameLast = null; return; }
+      const dt = gameLast == null ? 0 : Math.min((ts - gameLast) / 1000, 0.033);
+      gameLast = ts;
+      if (dt > 0) stepGame(dt);
+      drawGame();
+      gameRaf = requestAnimationFrame(gameLoop);
+    }
+    function canvasPos(clientX) {
+      const r = gameCanvas.getBoundingClientRect();
+      return clientX - r.left;
+    }
+    gameCanvas.addEventListener("pointermove", (e) => {
+      paddle.x = clamp(canvasPos(e.clientX) - paddle.w / 2, 6, Math.max(GW - paddle.w - 6, 6));
+      if (ball.attached) resetBallPosOnly();
+    });
+    function resetBallPosOnly() {
+      ball.x = paddle.x + paddle.w / 2;
+      ball.y = paddle.y - ball.r - 2;
+    }
+    gameCanvas.addEventListener("pointerdown", (e) => {
+      paddle.x = clamp(canvasPos(e.clientX) - paddle.w / 2, 6, Math.max(GW - paddle.w - 6, 6));
+      if (ball.attached) serve();
+      try { gameCanvas.focus({ preventScroll: true }); } catch (err) { /* noop */ }
+    });
+    gameCanvas.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        keys.add(e.key);
+        if (e.key === " " && ball.attached) serve();
+      }
+    });
+    gameCanvas.addEventListener("keyup", (e) => { keys.delete(e.key); });
+    addEventListener("resize", resizeGame);
+    resizeGame();
+    resetBall();
+    updateBallDots();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        gameVisible = entries[0].isIntersecting;
+        if (gameVisible && !gameRaf) {
+          gameRaf = requestAnimationFrame(gameLoop);
+          if (ball.attached && !serveTimer) serveTimer = setTimeout(serve, 900);
+        }
+      }, { threshold: 0.25 }).observe(gameCanvas);
+    } else {
+      gameVisible = true;
+      gameRaf = requestAnimationFrame(gameLoop);
+    }
+    drawGame();
   }
 
   /* ---------- email button (if an email is configured) ---------- */
