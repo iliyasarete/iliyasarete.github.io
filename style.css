@@ -94,9 +94,9 @@ button{font-family:inherit;cursor:pointer}
 .pen-stage{width:min(1040px,96vw)}
 .pen-svg{width:100%;height:auto;display:block;overflow:visible}
 .pen-word{transition:opacity .55s ease}
-.pen-word path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.pen-word path.flourish{stroke:var(--blue);stroke-width:3;opacity:.85}
-.pen-tool{pointer-events:none;filter:drop-shadow(7px 12px 9px rgba(23,21,16,.3))}
+.pen-word path{fill:none;stroke:var(--blue);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.pen-word path.flourish{stroke:var(--blue);stroke-width:2.8;opacity:.85}
+.pen-tool,.pen-ghost{pointer-events:none;filter:drop-shadow(7px 12px 9px rgba(23,21,16,.3))}
 .pen-under{
   font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.35rem,2.8vw,2rem);color:#3d3a33;margin-top:.6rem;
   transition:opacity .7s ease,transform .7s var(--ease);
@@ -156,31 +156,24 @@ button{font-family:inherit;cursor:pointer}
 .photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.06)}
 .photo-card figcaption{font-family:var(--hand);font-size:1.35rem;color:#3d3a33;text-align:center;padding:.6rem .3rem .25rem;line-height:1.3}
 
-/* ---------- process: cards along a winding path ---------- */
-.process-stage{position:relative;height:620px;margin-top:2.6rem}
+/* ---------- process: steps scattered along a winding path (no boxes) ---------- */
+.process-stage{position:relative;height:1080px;margin-top:2.6rem}
 .process-line,.process-pen-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .process-line{z-index:0}
-.process-line path{stroke:var(--blue);stroke-width:3.5;stroke-linecap:round;fill:none;opacity:.8}
+.process-line path{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none;opacity:.55}
 .process-pen-layer{z-index:3}
-.step-card{
-  position:absolute;width:262px;background:var(--card);border:2px dashed rgba(23,21,16,.4);border-radius:6px;
-  padding:2rem 1.4rem 1.6rem;box-shadow:0 16px 32px rgba(23,21,16,.10);
-}
-.step-card .tape{top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);width:74px;height:23px}
-.step-card.step1{left:0;top:0;transform:rotate(-1.2deg)}
-.step-card.step2{left:25%;top:34%;transform:rotate(1deg)}
-.step-card.step3{left:50%;top:4%;transform:rotate(-.6deg)}
-.step-card.step4{left:74%;top:38%;transform:rotate(1.4deg)}
-.step-card .reveal{transform:none}
-.step-num{
-  position:absolute;top:-19px;left:-13px;width:44px;height:44px;border:2.5px solid var(--blue);border-radius:50%;
-  display:grid;place-items:center;font-family:var(--hand);font-size:1.45rem;color:var(--blue);background:var(--paper);
-  transform:rotate(-6deg);z-index:2;
-}
-.step-icon{width:44px;height:44px;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.7rem}
-.step-card h3{font-family:var(--hand);font-size:2rem;color:var(--blue);line-height:1}
-.step-card p{color:#4c463c;font-size:.95rem;margin-top:.65rem}
-.process-note{font-family:var(--hand);font-size:1.6rem;color:var(--blue);margin-top:1.6rem;transform:rotate(-1deg)}
+.process-step{position:absolute;width:min(360px,44%);display:flex;gap:1rem;align-items:flex-start;z-index:1}
+.process-step.step1{left:1%;top:1%}
+.process-step.step2{left:55%;top:30%}
+.process-step.step3{left:5%;top:56%}
+.process-step.step4{left:57%;top:81%}
+.step-ring{position:relative;flex:none;width:66px;height:66px}
+.step-ring svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.step-ring>span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-size:2rem;color:var(--ink)}
+.step-text h3{font-family:var(--hand);font-weight:700;font-size:2.5rem;color:var(--blue);line-height:1.1}
+.step-text p{color:#4c463c;font-size:.95rem;margin-top:.35rem;max-width:15.5rem}
+.step-doodle{width:52px;height:52px;flex:none;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.85;margin-top:.5rem}
+.process-note{font-family:var(--hand);font-size:1.6rem;color:var(--blue);margin-top:1.2rem;transform:rotate(-1deg)}
 
 /* ---------- work cards ---------- */
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.4rem}
@@ -208,8 +201,17 @@ button{font-family:inherit;cursor:pointer}
 .contact{text-align:center}
 .contact .sec-label{text-align:center}
 .contact .pen-write{margin-top:.6rem}
-.contact-actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.2rem}
-.contact-github{font-family:var(--hand);font-size:1.55rem;color:#6d675d;margin-top:1.1rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:2.4rem}
+.curve-line{width:min(430px,82%);display:block;margin:0 auto .4rem;overflow:visible}
+.curve-line path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;opacity:.75;stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.3s ease .2s}
+.reveal.in .curve-line path{stroke-dashoffset:0}
+.btn-wrap{position:relative;display:inline-block}
+.btn-oval{position:absolute;left:-17px;top:-14px;width:calc(100% + 34px);height:calc(100% + 28px);overflow:visible;pointer-events:none}
+.btn-oval path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:620;stroke-dashoffset:620;transition:stroke-dashoffset .9s ease .45s}
+.contact-actions.in .btn-oval path{stroke-dashoffset:0}
+.contact-links{font-family:var(--hand);font-size:1.55rem;color:#3d3a33;margin-top:1.2rem}
+.contact-links a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(23,21,16,.45)}
+.contact-links a:hover{color:var(--blue)}
 
 /* ---------- footer ---------- */
 .site-footer{
@@ -230,7 +232,7 @@ button{font-family:inherit;cursor:pointer}
 @media(max-width:900px){
   .process-stage{height:auto}
   .process-line,.process-pen-layer{display:none}
-  .step-card{position:relative;left:auto!important;top:auto!important;width:min(430px,100%);margin:0 auto 1.4rem;transform:rotate(0deg)!important}
+  .process-step{position:relative;left:auto!important;top:auto!important;width:min(430px,100%);margin:0 auto 2.4rem}
 }
 @media(max-width:760px){
   .main-nav{
@@ -249,5 +251,5 @@ button{font-family:inherit;cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .step-card{transform:none!important}
+  .curve-line path,.btn-oval path{stroke-dashoffset:0!important}
 }

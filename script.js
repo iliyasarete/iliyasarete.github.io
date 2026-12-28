@@ -53,6 +53,9 @@ const GITHUB_HANDLE = "@iliyasarete";
     const penWord = document.getElementById("penWord");
     const penTool = document.getElementById("penTool");
     const penTilt = document.getElementById("penTilt");
+    const ghost1 = document.getElementById("penGhost1");
+    const ghost2 = document.getElementById("penGhost2");
+    const penHist = []; // recent tip positions, for motion-blur ghost pens
     const replayBtn = document.getElementById("penReplay");
     const drawPaths = Array.from(penWord.querySelectorAll(".draw-path"));
     const SPEED = 1450; // SVG units per second — brisk, like the video (~2s for the word)
@@ -77,9 +80,16 @@ const GITHUB_HANDLE = "@iliyasarete";
     const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
 
     function placePen(x, y, angleDeg, lift) {
+      // the word group is sheared -9° for the italic slant — map points too
+      const sx = x - (y - 150) * 0.1584;
+      penHist.push({ x: sx, y });
+      if (penHist.length > 26) penHist.shift();
       const tilt = 62 + clamp(angleDeg * 0.22, -18, 18) - (lift || 0) * 14;
-      penTool.setAttribute("transform", `translate(${x.toFixed(1)} ${(y - (lift || 0) * 26).toFixed(1)})`);
+      penTool.setAttribute("transform", `translate(${sx.toFixed(1)} ${(y - (lift || 0) * 26).toFixed(1)})`);
       penTilt.setAttribute("transform", `rotate(${tilt.toFixed(1)}) scale(1.15)`);
+      const g1 = penHist[penHist.length - 6], g2 = penHist[penHist.length - 11];
+      if (g1 && ghost1) ghost1.setAttribute("transform", `translate(${g1.x.toFixed(1)} ${g1.y.toFixed(1)})`);
+      if (g2 && ghost2) ghost2.setAttribute("transform", `translate(${g2.x.toFixed(1)} ${g2.y.toFixed(1)})`);
     }
     function penOnPath(path, len) {
       const total = path.getTotalLength();
@@ -87,7 +97,7 @@ const GITHUB_HANDLE = "@iliyasarete";
       const near = path.getPointAtLength(clamp(len - 3, 0, total));
       const far = path.getPointAtLength(clamp(len + 3, 0, total));
       const ang = Math.atan2(far.y - near.y, far.x - near.x) * 180 / Math.PI;
-      placePen(pt.x, pt.y, ang, 0);
+      placePen(pt.x, pt.y, ang - 9, 0);
     }
     function resetWord() {
       steps.forEach((st) => {
@@ -103,7 +113,10 @@ const GITHUB_HANDLE = "@iliyasarete";
         if (st.liftBefore && t < cursor + st.liftBefore) {
           const p = (t - cursor) / st.liftBefore;
           placePen(prevEnd.x + (startPt.x - prevEnd.x) * p, prevEnd.y + (startPt.y - prevEnd.y) * p, 0, Math.sin(p * Math.PI));
-          penTool.style.opacity = 1 - Math.sin(p * Math.PI) * (st.ghost ? 0.62 : 0.18);
+          const liftOpacity = 1 - Math.sin(p * Math.PI) * (st.ghost ? 0.62 : 0.18);
+          penTool.style.opacity = liftOpacity;
+          if (ghost1) ghost1.style.opacity = liftOpacity * 0.4;
+          if (ghost2) ghost2.style.opacity = liftOpacity * 0.2;
           return;
         }
         cursor += st.liftBefore;
@@ -112,7 +125,10 @@ const GITHUB_HANDLE = "@iliyasarete";
           const prog = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
           st.path.style.strokeDashoffset = st.len * (1 - prog);
           // translucent mid-fast-stroke, solid at each stroke's ends — like the video
-          penTool.style.opacity = 0.68 + 0.32 * (1 - Math.sin(raw * Math.PI));
+          const penOpacity = 0.5 + 0.5 * (1 - Math.sin(raw * Math.PI));
+          penTool.style.opacity = penOpacity;
+          if (ghost1) ghost1.style.opacity = penOpacity * 0.38;
+          if (ghost2) ghost2.style.opacity = penOpacity * 0.18;
           penOnPath(st.path, st.len * prog);
           return;
         }
@@ -141,9 +157,13 @@ const GITHUB_HANDLE = "@iliyasarete";
         const t = clamp((now - t0) / 750, 0, 1);
         placePen(endPt.x + 36 * t, endPt.y - 6 * t, 0, t);
         penTool.style.opacity = 1 - t;
+        if (ghost1) ghost1.style.opacity = (1 - t) * 0.38;
+        if (ghost2) ghost2.style.opacity = (1 - t) * 0.18;
         if (t < 1) { finishRaf = requestAnimationFrame(liftFrame); }
         else {
           penTool.style.opacity = 0;
+          if (ghost1) ghost1.style.opacity = 0;
+          if (ghost2) ghost2.style.opacity = 0;
           later(() => { if (fid === runId) loopRestart(); }, 14000);
         }
       };
@@ -163,7 +183,10 @@ const GITHUB_HANDLE = "@iliyasarete";
       penStage.classList.add("pending");
       resetWord();
       elapsed = 0; lastTs = null;
+      penHist.length = 0;
       penTool.style.opacity = 1;
+      if (ghost1) ghost1.style.opacity = 0;
+      if (ghost2) ghost2.style.opacity = 0;
       raf = requestAnimationFrame(tick);
     }
     penStage.classList.add("pending");
@@ -232,7 +255,7 @@ const GITHUB_HANDLE = "@iliyasarete";
             if (lp < 1 && !penPlaced) {
               penPlaced = true;
               const y = d.top + d.height * 0.66 + Math.sin(now / 150) * 2.5;
-              pen.style.transform = `translate(${revealX.toFixed(1)}px ${y.toFixed(1)}px) rotate(${(Math.sin(now / 320) * 5).toFixed(1)}deg)`;
+              pen.style.transform = `translate(${revealX.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(Math.sin(now / 320) * 5).toFixed(1)}deg)`;
             }
             acc += d.width;
           }
@@ -300,6 +323,6 @@ const GITHUB_HANDLE = "@iliyasarete";
   if (emailBtn && CONTACT_EMAIL) {
     emailBtn.href = "mailto:" + CONTACT_EMAIL;
     emailBtn.removeAttribute("target");
-    emailBtn.innerHTML = "Say hello by email <span aria-hidden=\"true\">↗</span>";
+    emailBtn.innerHTML = "email me <span aria-hidden=\"true\">↗</span>";
   }
 })();

@@ -49,17 +49,17 @@
     <p class="hero-hi hand">hi, I’m Ilyas</p>
 
     <div class="pen-stage" id="penStage">
-      <svg class="pen-svg" viewBox="0 0 760 260" role="img" aria-label="A fountain pen writing the word portfolio in blue ink">
+      <svg class="pen-svg" viewBox="0 0 760 280" role="img" aria-label="A fountain pen writing the word portfolio in blue ink">
         <defs>
           <linearGradient id="nibGold" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
           </linearGradient>
           <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
+            <stop offset="0" stop-color="#0a1030" /><stop offset=".35" stop-color="#2c3fa0" /><stop offset=".55" stop-color="#141d52" /><stop offset=".8" stop-color="#3a4fa8" /><stop offset="1" stop-color="#0d1440" />
           </linearGradient>
         </defs>
-        <g class="pen-word" id="penWord">
-          <path class="draw-path" d="M48,130 C72,104 92,78 104,56 C116,42 130,50 130,84 C150,96 158,118 148,136 C138,150 120,150 112,140 C110,160 112,174 118,188 C128,166 138,154 154,146"/>
+        <g class="pen-word" id="penWord" transform="translate(0 150) skewX(-9) translate(0 -150)">
+          <path class="draw-path" d="M30,150 C62,120 94,82 118,48 C132,34 146,46 142,72 C150,96 158,118 148,136 C138,150 120,150 112,140 C110,160 112,174 118,188 C128,166 138,154 154,146"/>
           <path class="draw-path" d="M154,146 C148,122 158,98 176,92 C196,86 210,102 206,124 C202,144 182,154 168,146 C160,140 160,124 172,112 C184,100 202,94 216,98 C226,102 232,106 238,112"/>
           <path class="draw-path" d="M234,112 C240,128 242,142 248,150 C252,134 256,116 266,106 C276,96 288,100 284,114 C280,126 268,130 260,124 C268,142 280,146 290,142"/>
           <path class="draw-path" d="M290,142 C300,134 308,122 312,106 C308,84 308,58 316,40 C324,26 340,32 338,54 C334,78 326,104 324,128 C322,142 326,150 334,152 C346,154 358,148 364,138"/>
@@ -72,16 +72,20 @@
           <path class="draw-path draw-detail" d="M296,84 C320,76 344,76 366,82"/>
           <path class="draw-path flourish" d="M700,92 C726,116 718,152 680,168 C548,200 288,206 158,190 C118,185 92,172 90,152 C88,136 104,126 120,132"/>
         </g>
+        <g id="penGhost2" class="pen-ghost" opacity="0"><use href="#penTilt" /></g>
+        <g id="penGhost1" class="pen-ghost" opacity="0"><use href="#penTilt" /></g>
         <g class="pen-tool" id="penTool" opacity="0">
           <g id="penTilt" transform="rotate(62)">
-            <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.5" />
-            <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
-            <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
-            <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
-            <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold)" />
-            <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.5" />
-            <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
-            <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold)" />
+            <path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.2" />
+            <path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <circle cx="0" cy="-33" r="2.2" fill="#8a5f14" />
+            <path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3" />
+            <path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2" />
+            <rect x="-12" y="-70" width="24" height="5" fill="url(#nibGold)" />
+            <path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.4" />
+            <path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <rect x="-12" y="-152" width="24" height="5" fill="url(#nibGold)" />
+            <rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)" />
           </g>
         </g>
       </svg>
@@ -105,7 +109,7 @@
       <span class="pw-line">Part developer,</span>
       <span class="pw-line">part designer,</span>
       <span class="pw-line">part caffeinated.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGoldH1)" stroke="#7a5510" stroke-width="1.5"/><path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-34" r="2.4" fill="#7a5510"/><rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515"/><rect x="-11" y="-62" width="22" height="5" fill="url(#nibGoldH1)"/><path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBodyH1)" stroke="#05070f" stroke-width="1.5"/><path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="-11" y="-146" width="22" height="5" fill="url(#nibGoldH1)"/></g></svg></span>
+      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH1)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH1)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH1)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH1)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH1)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
     </h2>
 
     <div class="about-grid">
@@ -138,47 +142,51 @@
     <h2 class="pen-write">
       <span class="pw-line">Talk, sketch,</span>
       <span class="pw-line">build, launch.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGoldH2)" stroke="#7a5510" stroke-width="1.5"/><path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-34" r="2.4" fill="#7a5510"/><rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515"/><rect x="-11" y="-62" width="22" height="5" fill="url(#nibGoldH2)"/><path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBodyH2)" stroke="#05070f" stroke-width="1.5"/><path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="-11" y="-146" width="22" height="5" fill="url(#nibGoldH2)"/></g></svg></span>
+      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH2)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH2)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH2)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH2)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH2)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
     </h2>
 
     <div class="process-stage" id="processStage">
-      <svg class="process-line" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
-        <path id="processLinePath" vector-effect="non-scaling-stroke" d="M131,110 C260,210 330,280 426,320 C520,360 620,240 721,135 C830,230 930,300 1000,345" fill="none" />
+      <svg class="process-line" viewBox="0 0 1200 1080" preserveAspectRatio="none" aria-hidden="true">
+        <path id="processLinePath" vector-effect="non-scaling-stroke" d="M150,110 C380,220 560,300 760,380 C620,470 380,560 260,690 C420,800 700,920 880,1010" fill="none" />
       </svg>
 
-      <article class="step-card step1 reveal">
-        <span class="tape" aria-hidden="true"></span>
-        <span class="step-num hand">1</span>
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 10h32v22H20l-9 8v-8H8z"/><path d="M15 18h18M15 25h11"/></svg>
-        <h3 class="hand">Talk</h3>
-        <p>First, we talk. What do you want people to feel — and do — on this page?</p>
+      <article class="process-step step1 reveal">
+        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">1</span></span>
+        <div class="step-text">
+          <h3 class="hand">Talk</h3>
+          <p>We talk through what you want people to feel — and do.</p>
+        </div>
+        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 10h32v22H20l-9 8v-8H8z"/><path d="M15 18h18M15 25h11"/></svg>
       </article>
 
-      <article class="step-card step2 reveal" data-delay="1">
-        <span class="tape" aria-hidden="true"></span>
-        <span class="step-num hand">2</span>
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M34 6l8 8L18 38l-10 3 3-10z"/><path d="M28 12l8 8"/></svg>
-        <h3 class="hand">Sketch</h3>
-        <p>Then I sketch it by hand. Rough, honest, fast — the idea in ink before it’s in code.</p>
+      <article class="process-step step2 reveal" data-delay="1">
+        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">2</span></span>
+        <div class="step-text">
+          <h3 class="hand">Sketch</h3>
+          <p>Every idea starts as a messy sketch on paper.</p>
+        </div>
+        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M34 6l8 8L18 38l-10 3 3-10z"/><path d="M28 12l8 8"/></svg>
       </article>
 
-      <article class="step-card step3 reveal" data-delay="2">
-        <span class="tape" aria-hidden="true"></span>
-        <span class="step-num hand">3</span>
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14L6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg>
-        <h3 class="hand">Build</h3>
-        <p>Now the pen becomes code: clean, responsive and fast on every screen size.</p>
+      <article class="process-step step3 reveal" data-delay="2">
+        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">3</span></span>
+        <div class="step-text">
+          <h3 class="hand">Build</h3>
+          <p>Now the pen becomes code — clean, responsive, fast.</p>
+        </div>
+        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14L6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg>
       </article>
 
-      <article class="step-card step4 reveal" data-delay="3">
-        <span class="tape" aria-hidden="true"></span>
-        <span class="step-num hand">4</span>
-        <svg class="step-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40c10-2 26-14 32-30-16 4-28 18-30 30z"/><path d="M8 40L4 44M14 34l-4 6"/></svg>
-        <h3 class="hand">Launch</h3>
-        <p>Deployed, tested on real devices, and shared with the world. That’s the fun part.</p>
+      <article class="process-step step4 reveal" data-delay="3">
+        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">4</span></span>
+        <div class="step-text">
+          <h3 class="hand">Launch</h3>
+          <p>Deployed, tested on real devices, shared with the world.</p>
+        </div>
+        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40c10-2 26-14 32-30-16 4-28 18-30 30z"/><path d="M8 40L4 44M14 34l-4 6"/></svg>
       </article>
 
-      <svg class="process-pen-layer" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="process-pen-layer" viewBox="0 0 1200 1080" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="nibGold2" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
@@ -188,16 +196,7 @@
           </linearGradient>
         </defs>
         <g id="processPen" opacity="0">
-          <g transform="rotate(62) scale(.55)">
-            <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1.5" />
-            <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
-            <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
-            <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
-            <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold2)" />
-            <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody2)" stroke="#05070f" stroke-width="1.5" />
-            <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
-            <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold2)" />
-          </g>
+          <g transform="rotate(62) scale(.55)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGold2)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBody2)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGold2)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g>
         </g>
       </svg>
     </div>
@@ -209,7 +208,7 @@
     <p class="sec-label reveal">// 03&nbsp;&nbsp;WORK</p>
     <h2 class="pen-write">
       <span class="pw-line">Things I’ve made.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGoldH3)" stroke="#7a5510" stroke-width="1.5"/><path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-34" r="2.4" fill="#7a5510"/><rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515"/><rect x="-11" y="-62" width="22" height="5" fill="url(#nibGoldH3)"/><path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBodyH3)" stroke="#05070f" stroke-width="1.5"/><path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="-11" y="-146" width="22" height="5" fill="url(#nibGoldH3)"/></g></svg></span>
+      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH3)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH3)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH3)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH3)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH3)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
     </h2>
     <p class="section-intro reveal">Other work, chosen any way you like — taped up here like sketches on a studio wall.</p>
 
@@ -273,18 +272,21 @@
   <!-- ===== Contact: heading written by the pen, heart drawn at the end ===== -->
   <section class="section section-alt contact" id="contact">
     <p class="sec-label reveal">// 04&nbsp;&nbsp;CONTACT</p>
+    <div class="reveal"><svg class="curve-line" viewBox="0 0 430 115" aria-hidden="true"><path d="M404,8 C286,28 152,38 72,66 C32,80 16,96 28,108 C38,118 62,114 82,102"/></svg></div>
     <h2 class="pen-write pen-write-centre" id="contactWrite">
       <span class="pw-line">Let’s make</span>
       <span class="pw-line">something people</span>
       <span class="pw-line">want to touch.<svg class="heart-draw" viewBox="0 0 48 42" aria-hidden="true"><path class="heart-path" d="M24,38 C6,24 3,14 8,8 C13,2 22,4 24,10 C26,4 35,2 40,8 C45,14 42,24 24,38 Z"/></svg></span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGoldH4)" stroke="#7a5510" stroke-width="1.5"/><path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="0" cy="-34" r="2.4" fill="#7a5510"/><rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515"/><rect x="-11" y="-62" width="22" height="5" fill="url(#nibGoldH4)"/><path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBodyH4)" stroke="#05070f" stroke-width="1.5"/><path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="-11" y="-146" width="22" height="5" fill="url(#nibGoldH4)"/></g></svg></span>
+      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH4)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH4)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH4)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH4)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH4)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
     </h2>
 
     <div class="contact-actions reveal">
-      <a class="btn btn-ink btn-pill" id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hello on GitHub <span aria-hidden="true">↗</span></a>
-      <button class="btn btn-outline-ink btn-pill" id="copyHandle" type="button">Copy my GitHub handle</button>
+      <span class="btn-wrap">
+        <a class="btn btn-ink btn-pill" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hi to Ilyas <span aria-hidden="true">↗</span></a>
+        <svg class="btn-oval" viewBox="0 0 220 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18,44 C16,16 62,5 112,7 C166,9 208,19 206,41 C204,65 158,76 104,74 C54,72 14,64 18,44"/></svg>
+      </span>
     </div>
-    <p class="hand contact-github reveal">github.com/iliyasarete</p>
+    <p class="hand contact-links reveal"><a href="https://github.com/iliyasarete" target="_blank" rel="noopener">@iliyasarete</a> · <a id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">email me</a></p>
   </section>
 </main>
 
