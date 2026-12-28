@@ -21,6 +21,7 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       el.textContent = TARGET[i] || el.textContent;
       el.style.opacity = "1";
       el.style.transform = "none";
+      el.style.width = "auto";
       el.classList.remove("flip");
     });
     if (intro) intro.classList.add("done");
@@ -35,7 +36,12 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       el.classList.add("flip");
       later(() => { el.textContent = TARGET[i]; el.classList.remove("flip"); }, 190);
     } else {
-      later(() => { el.style.opacity = "1"; el.style.transform = "scale(1)"; }, 60);
+      later(() => {
+        el.style.width = el.scrollWidth + "px";
+        el.style.opacity = "1";
+        el.style.transform = "scale(1)";
+        later(() => { el.style.width = "auto"; }, 320);
+      }, 60);
     }
     later(() => morphStep(i + 1), 260);
   }

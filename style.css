@@ -66,7 +66,7 @@ button{font-family:inherit;cursor:pointer}
 .intro-letter:nth-child(4){animation-delay:1.62s}
 .intro-letter:nth-child(5){animation-delay:1.71s}
 @keyframes letterFly{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(2.1)}to{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
-.intro-extra{opacity:0;transform:scale(0)}
+.intro-extra{opacity:0;transform:scale(.6);width:0;overflow:hidden;transition:width .28s ease,opacity .28s ease,transform .28s ease}
 .intro-letter.flip{transform:rotateX(88deg) scaleY(.25);opacity:.25}
 .intro-sub{margin-top:1rem;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);opacity:0;animation:fadeIn .6s ease 4.35s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -100,8 +100,8 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- hero: PORTFOLIO chrome + particle portrait ---------- */
 .hero{position:relative;min-height:100svh;background:var(--black);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--header-h) + 2rem) 1.2rem 5rem}
-.hero-particles{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.hero-portrait-wrap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,82vw);height:62%;z-index:1;pointer-events:none}
+.hero-particles{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.hero-portrait-wrap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,82vw);height:62%;z-index:3;pointer-events:none}
 .hero-portrait{
   width:100%;height:100%;object-fit:cover;object-position:center 10%;
   -webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 40%,#000 52%,transparent 76%);
@@ -109,12 +109,12 @@ button{font-family:inherit;cursor:pointer}
   animation:personRise 1.2s var(--ease) 4.9s both;
 }
 @keyframes personRise{from{transform:translateY(54px);opacity:0}to{transform:translateY(0);opacity:1}}
-.hero-title{position:relative;z-index:3;font-weight:900;line-height:.95;letter-spacing:-.01em;font-size:clamp(3rem,10.5vw,9rem);text-align:center}
+.hero-title{position:relative;z-index:1;font-weight:900;line-height:.95;letter-spacing:-.01em;font-size:clamp(3rem,10.5vw,9rem);text-align:center}
 .hero-title-text{
   background-image:linear-gradient(to bottom,#ffffff 0%,#e6ecf8 38%,#9db1d4 72%,#63779e 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero-role{position:relative;z-index:3;align-self:flex-start;margin-left:clamp(1rem,9vw,9rem);margin-top:.4rem;font-style:italic;font-size:clamp(1rem,2.2vw,1.4rem);color:rgba(255,255,255,.85)}
+.hero-role{position:relative;z-index:5;align-self:flex-start;margin-left:clamp(1rem,9vw,9rem);margin-top:.4rem;font-style:italic;font-size:clamp(1rem,2.2vw,1.4rem);color:rgba(255,255,255,.85)}
 .hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:var(--mono);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.45);animation:cornerFade 1s ease 5.8s both}
 @keyframes cornerFade{from{opacity:0}to{opacity:1}}
 
