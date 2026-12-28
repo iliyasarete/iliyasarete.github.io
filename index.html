@@ -19,7 +19,7 @@
   ============================================================
   EDIT YOUR DETAILS HERE (search for these sections):
   • Your name        -> the big red block in the hero
-  • Your photo       -> .portrait-art code card in the hero (swap for an <img>)
+  • Your photo       -> assets/portrait.jpg (hero, taped polaroid card)
   • About text       -> #about paragraphs
   • Projects & stats -> #work cards (data-cat = filter category)
   • Email            -> script.js  (const CONTACT_EMAIL)
@@ -84,9 +84,41 @@
           from a rough idea — a sketch on paper — to a site running in production.
         </p>
 
-        <p class="hand-note reveal" data-delay="4">
-          i make websites you <span class="hand-u">want to touch.<svg class="scribble scribble-u" viewBox="0 0 160 14" fill="none" aria-hidden="true"><path d="M3 10C40 3 100 12 157 6"/></svg></span>
-        </p>
+        <!-- Pen animation (royal-pen reference): a fountain pen draws "portfolio" live.
+             The pen tip follows each stroke; it replays on a loop and via the button below. -->
+        <div class="pen-stage reveal" data-delay="4" id="penStage">
+          <p class="hand pen-tagline">i make websites you want to touch — watch:</p>
+          <svg class="pen-svg" viewBox="0 0 760 260" role="img" aria-label="A fountain pen writing the word portfolio in ink">
+            <defs>
+              <linearGradient id="nibGold" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
+              </linearGradient>
+              <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
+              </linearGradient>
+            </defs>
+            <g class="pen-word" id="penWord">
+              <path class="draw-path" d="M28,124 C48,108 70,98 88,94 C90,120 88,152 92,182 C96,206 118,218 134,204 C148,192 146,164 130,150 C118,140 104,134 96,138 C93,122 93,106 98,92 C118,86 142,92 146,112 C150,132 132,148 112,146 C128,150 142,146 154,138 C146,116 156,92 176,88 C196,84 212,102 206,126 C200,146 180,154 166,144 C158,138 158,120 168,108 C178,96 194,94 204,100 C214,104 220,108 224,112 C216,124 214,138 220,146 C226,132 230,112 240,102 C252,92 266,98 262,114 C258,128 244,132 236,124 C244,140 256,142 266,138 C274,132 280,124 284,118 C280,94 278,64 288,44 C296,34 306,42 302,62 C298,92 296,120 302,142 C314,150 328,146 334,134 C344,110 348,74 342,48 C338,28 360,22 368,40 C376,60 366,96 360,124 C354,156 348,186 356,202 C364,218 392,210 394,188 C396,166 380,146 366,140 C380,132 394,132 406,138 C402,114 412,90 432,88 C452,86 462,104 456,126 C450,146 426,152 414,142 C422,128 436,116 448,108 C456,103 460,102 466,106 C470,124 474,136 480,142 C474,112 472,76 482,48 C488,30 508,32 510,54 C512,84 504,116 498,140 C506,148 518,144 524,134 C532,124 538,112 540,104 C542,122 542,136 548,144 C558,148 568,144 574,136 C570,112 582,88 602,86 C622,84 634,104 628,126 C622,148 596,154 584,142 C594,126 610,112 622,104 C630,99 636,98 642,102" />
+              <path class="draw-path flourish" d="M642,102 C672,124 664,156 618,168 C488,198 268,206 148,192 C78,184 44,160 56,132 C62,116 82,106 100,112" />
+              <path class="draw-path" d="M266,92 C290,84 314,84 336,90" />
+              <path class="draw-path" d="M340,108 C358,100 376,100 392,106" />
+              <path class="draw-path" d="M544,76 C549,71 555,74 554,82" />
+            </g>
+            <g class="pen-tool" id="penTool" opacity="0">
+              <g id="penTilt" transform="rotate(52)">
+                <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.5" />
+                <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
+                <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
+                <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
+                <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold)" />
+                <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.5" />
+                <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
+                <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold)" />
+              </g>
+            </g>
+          </svg>
+          <button type="button" class="pen-replay hand" id="penReplay">↺ watch the pen again</button>
+        </div>
 
         <div class="hero-actions reveal" data-delay="5">
           <a class="btn btn-red" href="#contact">Get started <span aria-hidden="true">→</span></a>
@@ -104,20 +136,9 @@
         <div class="portrait tilt" id="portraitCard">
           <span class="tape tape-tl" aria-hidden="true"></span>
           <span class="tape tape-tr" aria-hidden="true"></span>
-          <!--
-            Portrait card. To use a real photo instead of this code card, replace the
-            .portrait-art div below with:
-            <div class="portrait-photo"><img src="you.jpg" alt="Portrait of Ilyas Arete" /></div>
-          -->
-          <div class="portrait-art" aria-label="Code card introducing Ilyas Arete">
-            <p class="pa-tab"><i></i><i></i><i></i> iliyas.js</p>
-            <pre class="pa-code"><span class="tk-k">const</span> <span class="tk-name">ilyas</span> = {
-  role: <span class="tk-str">"web developer"</span>,
-  superpower: <span class="tk-str">"talk · sketch · build · launch"</span>,
-  motto: <span class="tk-str">"no boring websites"</span>,
-  hireable: <span class="tk-bool">true</span>
-};</pre>
-            <p class="pa-big" aria-hidden="true">i<span>.</span></p>
+          <!-- Portrait photo: replace assets/portrait.jpg with any image of the same ratio (4:5). -->
+          <div class="portrait-photo">
+            <img src="assets/portrait.jpg" alt="Black-and-white portrait of Ilyas Arete in a suit and tie, lit by a spotlight" width="1024" height="1280" />
           </div>
           <p class="portrait-cap hand">@iliyasarete — that’s me, building boring-free websites ✎</p>
         </div>

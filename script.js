@@ -166,6 +166,108 @@ const GITHUB_HANDLE = "@iliyasarete";
     });
   }
 
+  /* ---------- fountain-pen writing animation (royal-pen reference) ----------
+     The pen tip follows each stroke of "portfolio" as it is drawn, lifts
+     between the cross-strokes and the i-dot, then replays on a loop. */
+  const penStage = document.getElementById("penStage");
+  if (penStage && !reduceMotion) {
+    const penWord = document.getElementById("penWord");
+    const penTool = document.getElementById("penTool");
+    const penTilt = document.getElementById("penTilt");
+    const replayBtn = document.getElementById("penReplay");
+    const drawPaths = Array.from(penWord.querySelectorAll(".draw-path"));
+    const SPEED = 640; // SVG units per second
+    const steps = drawPaths.map((path, i) => {
+      const len = path.getTotalLength();
+      return { path, len, liftBefore: i < 2 ? 0 : 340, dur: Math.max(260, (len / SPEED) * 1000) };
+    });
+    const totalDur = steps.reduce((s, st) => s + st.liftBefore + st.dur, 0);
+    let raf = null, timers = [], elapsed = 0, lastTs = null, penVisible = true, runId = 0;
+
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    function placePen(x, y, angleDeg, lift) {
+      const tilt = 52 + clamp(angleDeg * 0.12, -13, 13) - (lift || 0) * 16;
+      penTool.setAttribute("transform", `translate(${x.toFixed(1)} ${(y - (lift || 0) * 26).toFixed(1)})`);
+      penTilt.setAttribute("transform", `rotate(${tilt.toFixed(1)})`);
+    }
+    function penOnPath(path, len) {
+      const total = path.getTotalLength();
+      const pt = path.getPointAtLength(clamp(len, 0, total));
+      const near = path.getPointAtLength(clamp(len - 3, 0, total));
+      const far = path.getPointAtLength(clamp(len + 3, 0, total));
+      const ang = Math.atan2(far.y - near.y, far.x - near.x) * 180 / Math.PI;
+      placePen(pt.x, pt.y, ang, 0);
+    }
+    function resetWord() {
+      steps.forEach((st) => {
+        st.path.style.strokeDasharray = st.len;
+        st.path.style.strokeDashoffset = st.len;
+      });
+      penWord.style.opacity = 1;
+    }
+    function render(t) {
+      let cursor = 0, prevEnd = steps[0].path.getPointAtLength(0);
+      for (const st of steps) {
+        const startPt = st.path.getPointAtLength(0);
+        if (st.liftBefore && t < cursor + st.liftBefore) {
+          const p = (t - cursor) / st.liftBefore;
+          placePen(prevEnd.x + (startPt.x - prevEnd.x) * p, prevEnd.y + (startPt.y - prevEnd.y) * p, 0, Math.sin(p * Math.PI));
+          penTool.style.opacity = p < 0.5 ? 1 - p : 0.5 + (p - 0.5);
+          return;
+        }
+        cursor += st.liftBefore;
+        if (t < cursor + st.dur) {
+          const raw = (t - cursor) / st.dur;
+          const prog = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+          st.path.style.strokeDashoffset = st.len * (1 - prog);
+          penTool.style.opacity = 1;
+          penOnPath(st.path, st.len * prog);
+          return;
+        }
+        st.path.style.strokeDashoffset = 0;
+        prevEnd = st.path.getPointAtLength(st.len);
+        cursor += st.dur;
+      }
+      penOnPath(steps[steps.length - 1].path, steps[steps.length - 1].len);
+    }
+    function tick(ts) {
+      if (lastTs != null && penVisible) elapsed += ts - lastTs;
+      lastTs = ts;
+      render(elapsed);
+      if (elapsed < totalDur) { raf = requestAnimationFrame(tick); }
+      else { finishRun(); }
+    }
+    function finishRun() {
+      penTool.style.opacity = 0;
+      const id = runId;
+      later(() => { if (id === runId) loopRestart(); }, 7000);
+    }
+    function loopRestart() {
+      if (!penVisible) { later(loopRestart, 2000); return; }
+      penWord.style.opacity = 0;
+      later(start, 600);
+    }
+    function start() {
+      runId++;
+      clearTimers();
+      if (raf) cancelAnimationFrame(raf);
+      resetWord();
+      elapsed = 0; lastTs = null;
+      penTool.style.opacity = 1;
+      raf = requestAnimationFrame(tick);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        penVisible = entries[0].isIntersecting;
+      }, { threshold: 0.15 }).observe(penStage);
+    }
+    if (replayBtn) replayBtn.addEventListener("click", start);
+    later(start, 1500);
+  }
+
   /* ---------- email button (if an email is configured) ---------- */
   const emailBtn = document.getElementById("emailBtn");
   if (emailBtn && CONTACT_EMAIL) {

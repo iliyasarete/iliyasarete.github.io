@@ -22,7 +22,8 @@ python -m http.server 8000
 | What | Where |
 |---|---|
 | Name / role | `index.html` — search `ILYAS`, `ARETE` |
-| Portrait | `index.html` — `.portrait-art` code card; swap in a real `<img>` photo using the commented example |
+| Portrait | `assets/portrait.jpg` — hero taped polaroid card (4:5 works best) |
+| Pen animation | `index.html` — `.pen-svg` stroke paths; timing/speed in `script.js` (`SPEED`, lift pauses) |
 | About story | `index.html` — `#about` paragraphs |
 | Stats (100% / <2s / 24/7) | `index.html` — `.hero-stats` (use `data-count` for the animation) |
 | Projects | `index.html` — `.flagship` + `.project-card` (`data-cat="web\|app\|auto"` for filtering) |
