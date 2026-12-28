@@ -1,4 +1,6 @@
-/* Ilyas Arete — portfolio interactions
+/* Ilyas Arete — royal-pen portfolio (Video 2 only)
+   One fountain pen writes the hero word, then writes every
+   heading as you scroll, and draws the process path.
    EDIT: put your email below and the "Say hello" button becomes a mailto link. */
 const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link to GitHub instead
 const GITHUB_HANDLE = "@iliyasarete";
@@ -6,36 +8,11 @@ const GITHUB_HANDLE = "@iliyasarete";
 (function () {
   "use strict";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  /* ---------- loader ---------- */
-  const loader = document.getElementById("loader");
-  const hideLoader = () => { if (loader) loader.classList.add("done"); };
-  window.addEventListener("load", () => setTimeout(hideLoader, 1700));
-  setTimeout(hideLoader, 4000); // safety net
-  if (loader) loader.addEventListener("click", hideLoader);
 
   /* ---------- year ---------- */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- custom pen cursor ---------- */
-  const cursor = document.getElementById("cursor");
-  if (finePointer && !reduceMotion && cursor) {
-    document.body.classList.add("has-cursor");
-    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-    addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cursor.style.left = cx + "px"; cursor.style.top = cy + "px";
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll("a, button, .project-card, .ring-card").forEach((el) => {
-      el.addEventListener("mouseenter", () => cursor.classList.add("grow"));
-      el.addEventListener("mouseleave", () => cursor.classList.remove("grow"));
-    });
-  }
 
   /* ---------- mobile nav ---------- */
   const toggle = document.getElementById("navToggle");
@@ -64,112 +41,13 @@ const GITHUB_HANDLE = "@iliyasarete";
     revealEls.forEach((el) => el.classList.add("in"));
   }
 
-  /* draw the handwriting scribbles once their section is seen */
-  const scribbles = document.querySelectorAll(".scribble");
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.closest(".reveal")?.classList.add("in");
-          e.target.classList.add("draw");
-          so.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    scribbles.forEach((s) => so.observe(s));
-  } else {
-    scribbles.forEach((s) => s.classList.add("draw"));
-  }
-
-  /* ---------- animated counters ---------- */
-  const counters = document.querySelectorAll(".count");
-  const runCounter = (el) => {
-    const target = Number(el.dataset.count || 0);
-    if (reduceMotion) { el.textContent = target; return; }
-    const start = performance.now(), dur = 1200;
-    (function tick(now) {
-      const p = Math.min((now - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(tick);
-    })(start);
-  };
-  if ("IntersectionObserver" in window) {
-    const co = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
-    }, { threshold: 0.5 });
-    counters.forEach((c) => co.observe(c));
-  } else {
-    counters.forEach(runCounter);
-  }
-
-  /* ---------- hero outline parallax ---------- */
-  const outline = document.getElementById("heroOutline");
-  if (outline && !reduceMotion) {
-    let ticking = false;
-    addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          outline.style.transform = `translateX(${window.scrollY * -0.18}px)`;
-          ticking = false;
-        });
-      }
-    }, { passive: true });
-  }
-
-  /* ---------- gentle 3D tilt (portrait + flagship visual) ---------- */
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll(".tilt").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        const base = card.classList.contains("portrait") ? "rotate(2deg) " : "";
-        card.style.transform = `${base}perspective(800px) rotateY(${x * 8}deg) rotateX(${y * -8}deg)`;
-      });
-      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
-    });
-  }
-
-  /* ---------- project filters ---------- */
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const cards = document.querySelectorAll(".project-card");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const f = btn.dataset.filter;
-      cards.forEach((card) => {
-        const show = f === "all" || card.dataset.cat === f;
-        card.classList.toggle("hide", !show);
-        if (show) { card.classList.add("in"); }
-      });
-    });
-  });
-
-  /* ---------- copy GitHub handle ---------- */
-  const toast = document.getElementById("toast");
-  const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg; toast.classList.add("show");
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
-  };
-  const copyBtn = document.getElementById("copyHandle");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(GITHUB_HANDLE);
-        showToast("Copied " + GITHUB_HANDLE + " — paste it anywhere ✎");
-      } catch {
-        showToast(GITHUB_HANDLE);
-      }
-    });
-  }
-
-  /* ---------- fountain-pen writing animation (royal-pen reference) ----------
-     The pen tip follows each stroke of "portfolio" as it is drawn, lifts
-     between the cross-strokes and the i-dot, then replays on a loop. */
+  /* ==========================================================
+     HERO PEN — writes "portfolio" letter by letter, fast bursts
+     with tiny lifts between letters; the pen goes translucent
+     while it flies back to add the i-dot and t-cross (ghost),
+     draws the thin flourish right-to-left underneath, then
+     lifts away and fades — tagline + buttons fade in after.
+     ========================================================== */
   const penStage = document.getElementById("penStage");
   if (penStage && !reduceMotion) {
     const penWord = document.getElementById("penWord");
@@ -177,22 +55,31 @@ const GITHUB_HANDLE = "@iliyasarete";
     const penTilt = document.getElementById("penTilt");
     const replayBtn = document.getElementById("penReplay");
     const drawPaths = Array.from(penWord.querySelectorAll(".draw-path"));
-    const SPEED = 640; // SVG units per second
+    const SPEED = 1450; // SVG units per second — brisk, like the video (~2s for the word)
+
     const steps = drawPaths.map((path, i) => {
       const len = path.getTotalLength();
-      return { path, len, liftBefore: i < 2 ? 0 : 340, dur: Math.max(260, (len / SPEED) * 1000) };
+      let dur, liftBefore;
+      if (path.classList.contains("flourish")) {
+        dur = Math.max(500, (len / 900) * 1000); liftBefore = 600;
+      } else if (path.classList.contains("draw-detail")) {
+        dur = i === 9 ? 300 : 420; liftBefore = i === 9 ? 650 : 550; // i-dot, then t-cross
+      } else {
+        dur = Math.max(150, (len / SPEED) * 1000); liftBefore = i === 0 ? 0 : 70;
+      }
+      return { path, len, dur, liftBefore, ghost: liftBefore > 200 };
     });
     const totalDur = steps.reduce((s, st) => s + st.liftBefore + st.dur, 0);
-    let raf = null, timers = [], elapsed = 0, lastTs = null, penVisible = true, runId = 0;
 
+    let raf = null, finishRaf = null, timers = [], elapsed = 0, lastTs = null;
+    let penVisible = true, runId = 0, startedOnce = false;
     const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
     const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
     function placePen(x, y, angleDeg, lift) {
-      const tilt = 52 + clamp(angleDeg * 0.12, -13, 13) - (lift || 0) * 16;
+      const tilt = 62 + clamp(angleDeg * 0.22, -18, 18) - (lift || 0) * 14;
       penTool.setAttribute("transform", `translate(${x.toFixed(1)} ${(y - (lift || 0) * 26).toFixed(1)})`);
-      penTilt.setAttribute("transform", `rotate(${tilt.toFixed(1)})`);
+      penTilt.setAttribute("transform", `rotate(${tilt.toFixed(1)}) scale(1.15)`);
     }
     function penOnPath(path, len) {
       const total = path.getTotalLength();
@@ -216,7 +103,7 @@ const GITHUB_HANDLE = "@iliyasarete";
         if (st.liftBefore && t < cursor + st.liftBefore) {
           const p = (t - cursor) / st.liftBefore;
           placePen(prevEnd.x + (startPt.x - prevEnd.x) * p, prevEnd.y + (startPt.y - prevEnd.y) * p, 0, Math.sin(p * Math.PI));
-          penTool.style.opacity = p < 0.5 ? 1 - p : 0.5 + (p - 0.5);
+          penTool.style.opacity = 1 - Math.sin(p * Math.PI) * (st.ghost ? 0.62 : 0.18);
           return;
         }
         cursor += st.liftBefore;
@@ -224,7 +111,8 @@ const GITHUB_HANDLE = "@iliyasarete";
           const raw = (t - cursor) / st.dur;
           const prog = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
           st.path.style.strokeDashoffset = st.len * (1 - prog);
-          penTool.style.opacity = 1;
+          // translucent mid-fast-stroke, solid at each stroke's ends — like the video
+          penTool.style.opacity = 0.68 + 0.32 * (1 - Math.sin(raw * Math.PI));
           penOnPath(st.path, st.len * prog);
           return;
         }
@@ -242,11 +130,24 @@ const GITHUB_HANDLE = "@iliyasarete";
       else { finishRun(); }
     }
     function finishRun() {
-      penTool.style.opacity = 0;
+      // tagline + buttons arrive as the pen lifts away and fades like a ghost
       penStage.classList.remove("pending");
-      penStage.classList.add("written"); // tagline + buttons fade in, like the video hero
-      const id = runId;
-      later(() => { if (id === runId) loopRestart(); }, 7000);
+      penStage.classList.add("written");
+      const last = steps[steps.length - 1];
+      const endPt = last.path.getPointAtLength(last.len);
+      const t0 = performance.now(), fid = runId;
+      const liftFrame = (now) => {
+        if (fid !== runId) return;
+        const t = clamp((now - t0) / 750, 0, 1);
+        placePen(endPt.x + 36 * t, endPt.y - 6 * t, 0, t);
+        penTool.style.opacity = 1 - t;
+        if (t < 1) { finishRaf = requestAnimationFrame(liftFrame); }
+        else {
+          penTool.style.opacity = 0;
+          later(() => { if (fid === runId) loopRestart(); }, 14000);
+        }
+      };
+      finishRaf = requestAnimationFrame(liftFrame);
     }
     function loopRestart() {
       if (!penVisible) { later(loopRestart, 2000); return; }
@@ -257,6 +158,7 @@ const GITHUB_HANDLE = "@iliyasarete";
       runId++;
       clearTimers();
       if (raf) cancelAnimationFrame(raf);
+      if (finishRaf) cancelAnimationFrame(finishRaf);
       penStage.classList.remove("written");
       penStage.classList.add("pending");
       resetWord();
@@ -264,46 +166,94 @@ const GITHUB_HANDLE = "@iliyasarete";
       penTool.style.opacity = 1;
       raf = requestAnimationFrame(tick);
     }
-    // Like the video: the pen starts writing when the paper scrolls into view.
     penStage.classList.add("pending");
-    let startedOnce = false;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         penVisible = entries[0].isIntersecting;
-        if (penVisible && !startedOnce) { startedOnce = true; start(); }
+        if (penVisible && !startedOnce) { startedOnce = true; later(start, 350); }
       }, { threshold: 0.15 }).observe(penStage);
     } else {
-      startedOnce = true; start();
+      startedOnce = true; later(start, 350);
     }
     if (replayBtn) replayBtn.addEventListener("click", start);
   }
 
-  /* ---------- scrolling typography rows (video 3) ---------- */
-  const typeBand = document.getElementById("typeBand");
-  if (typeBand && !reduceMotion) {
-    const typeRows = typeBand.querySelectorAll(".type-row");
-    let typeTicking = false;
-    const updateType = () => {
-      typeTicking = false;
-      const r = typeBand.getBoundingClientRect();
-      const vh = innerHeight;
-      const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      const off = (0.5 - progress) * 640;
-      typeRows.forEach((row) => {
-        row.style.transform = `translateX(${off * parseFloat(row.dataset.speed || 0)}px)`;
-      });
-    };
-    addEventListener("scroll", () => {
-      if (!typeTicking) { typeTicking = true; requestAnimationFrame(updateType); }
-    }, { passive: true });
-    updateType();
+  /* ==========================================================
+     PEN-WRITTEN HEADINGS — as each handwritten heading scrolls
+     into view, a pen travels along it line by line while the
+     ink is revealed under its tip (clip-path wipe synced to pen).
+     ========================================================== */
+  if (!reduceMotion) {
+    document.querySelectorAll(".pen-write").forEach((el) => {
+      const lines = Array.from(el.querySelectorAll(".pw-line"));
+      const pen = el.querySelector(".pen-cursor");
+      if (!pen || !lines.length) return;
+      lines.forEach((l) => { l.style.clipPath = "inset(0 100% 0 0)"; });
+      let started = false;
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !started) { started = true; io.disconnect(); animate(); }
+      }, { threshold: 0.35 });
+      io.observe(el);
+
+      function animate() {
+        // measure only once the handwriting font is in — fallback metrics
+        // would put the pen in the wrong place
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(startAnim); }
+        else { startAnim(); }
+      }
+      function startAnim() {
+        const lineData = lines.map((l) => {
+          const range = document.createRange();
+          range.selectNodeContents(l);
+          const tr = range.getBoundingClientRect();
+          const wr = el.getBoundingClientRect();
+          return {
+            el: l,
+            left: tr.left - wr.left,
+            width: tr.width,
+            top: l.offsetTop,
+            height: l.offsetHeight,
+            boxW: l.offsetWidth,
+            boxLeft: l.offsetLeft
+          };
+        });
+        const totalW = lineData.reduce((s, d) => s + d.width, 0);
+        const DUR = clamp(totalW * 2.4, 1300, 2900);
+        pen.style.opacity = 1;
+        const t0 = performance.now();
+        function frame(now) {
+          const p = clamp((now - t0) / DUR, 0, 1);
+          let acc = 0, penPlaced = false;
+          for (const d of lineData) {
+            const lp = clamp((p * totalW - acc) / d.width, 0, 1);
+            const eased = lp < 0.5 ? 2 * lp * lp : 1 - Math.pow(-2 * lp + 2, 2) / 2;
+            const revealX = d.left + d.width * eased;
+            d.el.style.clipPath = `inset(0 ${Math.max(d.boxW - (revealX - d.boxLeft), 0)}px 0 0)`;
+            if (lp < 1 && !penPlaced) {
+              penPlaced = true;
+              const y = d.top + d.height * 0.66 + Math.sin(now / 150) * 2.5;
+              pen.style.transform = `translate(${revealX.toFixed(1)}px ${y.toFixed(1)}px) rotate(${(Math.sin(now / 320) * 5).toFixed(1)}deg)`;
+            }
+            acc += d.width;
+          }
+          if (p < 1) { requestAnimationFrame(frame); }
+          else {
+            pen.style.transition = "transform .6s ease, opacity .6s ease";
+            pen.style.transform += " translate(26px,-20px)";
+            pen.style.opacity = 0;
+            el.classList.add("done"); // draws the contact heart, if present
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+    });
   }
 
-  /* ---------- process connector line, drawn by a pen as you scroll (video 2) ---------- */
+  /* ---------- process path: pen draws the winding line as you scroll ---------- */
   const processLinePath = document.getElementById("processLinePath");
   const processPen = document.getElementById("processPen");
-  const processWrap = document.querySelector(".process-grid-wrap");
-  if (processLinePath && processPen && processWrap && !reduceMotion &&
+  const processStage = document.getElementById("processStage");
+  if (processLinePath && processPen && processStage && !reduceMotion &&
       !window.matchMedia("(max-width: 900px)").matches) {
     const lineLen = processLinePath.getTotalLength();
     processLinePath.style.strokeDasharray = lineLen;
@@ -311,7 +261,7 @@ const GITHUB_HANDLE = "@iliyasarete";
     let lineTicking = false;
     const updateLine = () => {
       lineTicking = false;
-      const r = processWrap.getBoundingClientRect();
+      const r = processStage.getBoundingClientRect();
       const vh = innerHeight;
       const p = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.5), 0, 1);
       processLinePath.style.strokeDashoffset = lineLen * (1 - p);
@@ -325,43 +275,24 @@ const GITHUB_HANDLE = "@iliyasarete";
     updateLine();
   }
 
-  /* ---------- curved landing-pages treadmill (video 3) ---------- */
-  const curveStage = document.getElementById("curveStage");
-  const curveTrack = document.getElementById("curveTrack");
-  if (curveStage && curveTrack && !reduceMotion) {
-    curveTrack.innerHTML += curveTrack.innerHTML;
-    const curveCards = Array.from(curveTrack.children);
-    const UNIQUE = 6, GAP = 34, SPEED = 0.045;
-    let curveOffset = 0, curveHover = false, curveVisible = false, curveLast = null, curveSp = 0;
-    const measureCurve = () => { curveSp = (curveCards[0] ? curveCards[0].offsetWidth : 300) + GAP; };
-    measureCurve();
-    addEventListener("resize", measureCurve);
-    curveStage.addEventListener("mouseenter", () => { curveHover = true; });
-    curveStage.addEventListener("mouseleave", () => { curveHover = false; });
-    curveStage.addEventListener("pointerdown", () => { curveHover = true; });
-    addEventListener("pointerup", () => { curveHover = false; });
-    const renderCurve = () => {
-      const loopW = curveSp * UNIQUE;
-      curveCards.forEach((card, i) => {
-        let rel = (((i * curveSp - curveOffset) % loopW) + loopW) % loopW;
-        if (rel > loopW / 2) rel -= loopW;
-        const z = -(rel * rel) * 0.0011;
-        const ry = clamp(rel * -0.055, -62, 62);
-        card.style.transform = `translateX(${rel.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
-        card.style.opacity = Math.abs(rel) > 780 ? 0 : 1;
-      });
-    };
-    const curveTick = (ts) => {
-      if (curveLast != null && curveVisible && !curveHover) curveOffset += (ts - curveLast) * SPEED;
-      curveLast = ts;
-      renderCurve();
-      requestAnimationFrame(curveTick);
-    };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => { curveVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(curveStage);
-    } else { curveVisible = true; }
-    renderCurve();
-    requestAnimationFrame(curveTick);
+  /* ---------- copy GitHub handle ---------- */
+  const toast = document.getElementById("toast");
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+  };
+  const copyBtn = document.getElementById("copyHandle");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(GITHUB_HANDLE);
+        showToast("Copied " + GITHUB_HANDLE + " — paste it anywhere ✎");
+      } catch {
+        showToast(GITHUB_HANDLE);
+      }
+    });
   }
 
   /* ---------- email button (if an email is configured) ---------- */

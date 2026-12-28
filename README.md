@@ -1,12 +1,10 @@
 # iliyasarete.github.io — Portfolio of Ilyas Arete
 
-A single-page portfolio built from three video references:
-
-| Reference | What was borrowed |
-|---|---|
-| Dark red portfolio (`@HANDRYAN_`) | Giant outlined `PORTFOLIO` type, red name block, stats row, “Background & Philosophy”, Flagship Projects + Project Matrix, “Build Something Extraordinary” CTA |
-| Royal-pen portfolio (`debbie`) | Cream paper sections, handwritten headings, animated ink scribbles, “Talk, sketch, build, launch.” process, taped photo cards |
-| `ECHO.` (“I hate boring Portfolio Websites”) | Glowing intro loader with morphing blob, spotlight hero beam, rotating **WORKS ’26** ring, “no boring websites” attitude |
+A single-page portfolio built entirely in the **royal-pen style** (Video 2):
+cream paper, blue ink, handwritten headings — and one fountain pen that
+writes the hero word, then flies back to add the dots and crosses, draws
+the flourish underneath, writes every heading as you scroll, and traces
+the winding path through the process cards.
 
 ## Run locally
 
@@ -21,28 +19,24 @@ python -m http.server 8000
 
 | What | Where |
 |---|---|
-| Name / role | `index.html` — search `ILYAS`, `ARETE` |
-| Portrait | `assets/portrait.jpg` — hero taped polaroid card (4:5 works best) |
-| Pen animation | `index.html` — `.pen-svg` stroke paths; timing/speed in `script.js` (`SPEED`, lift pauses) |
-| About story | `index.html` — `#about` paragraphs |
-| Stats (100% / <2s / 24/7) | `index.html` — `.hero-stats` (use `data-count` for the animation) |
-| Projects | `index.html` — `.flagship`, curved carousel (`.curve-card`), 3D Works ring (`.ring3d-card`), `.project-card` (`data-cat="web\|app\|auto"` for filtering) |
-| WORKS ’26 ring cards | `index.html` — `.ring-card` |
+| Hero word the pen writes | `index.html` — `#penWord` SVG paths (one path per letter) |
+| Pen speed / ghost lifts | `script.js` — `SPEED`, lift durations in the pen step builder |
+| Headings the pen writes | `index.html` — `.pen-write` blocks (`.pw-line` per line) |
+| About text + photo | `index.html` `#about` · `assets/portrait.jpg` |
+| Process cards + path | `index.html` `#process` · `.step1–.step4` positions in `style.css` |
+| Projects | `index.html` — `.project-card` entries |
 | Email button | `script.js` — set `CONTACT_EMAIL` |
 | Colours / fonts | `style.css` — `:root` variables |
 
 ## Deploy (GitHub Pages — user site)
 
-This folder is meant to be the repo **`iliyasarete.github.io`** under the
-`iliyasarete` account. Once pushed to `main`, GitHub Pages serves it
-automatically at:
+This repo is **`iliyasarete.github.io`** under the `iliyasarete` account.
+Pushing to `main` deploys automatically to:
 
 **https://iliyasarete.github.io**
 
 ```powershell
-git init -b main
 git add .
-git commit -m "Portfolio: Ilyas Arete"
-git remote add origin https://github.com/iliyasarete/iliyasarete.github.io.git
-git push -u origin main
+git commit -m "Update portfolio"
+git push
 ```
