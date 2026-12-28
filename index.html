@@ -32,9 +32,9 @@
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-blob">
     <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <path d="M100 12c28-10 62 6 78 32 14 24 10 58-2 82-14 26-46 44-76 40C70 162 38 144 24 118 10 92 14 56 34 34c17-18 40-27 66-22Z"/>
+      <path class="loader-blob-path" d="M100,22 A84,84 0 0 1 158,42 A84,84 0 0 1 182,100 A88,88 0 0 1 162,162 A80,80 0 0 1 100,176 A86,86 0 0 1 39,161 A82,82 0 0 1 18,100 A84,84 0 0 1 41,39 A78,78 0 0 1 100,22 Z"/>
     </svg>
-    <span class="loader-word">ILYAS.</span>
+    <span class="loader-word"><span>I</span><span>L</span><span>Y</span><span>A</span><span>S</span><span>.</span></span>
   </div>
   <p class="loader-sub">dipping the pen in ink…</p>
 </div>
@@ -63,7 +63,29 @@
 <main>
   <!-- ===== Hero (video 1 layout + video 2 handwriting) ===== -->
   <section class="hero" id="home">
-    <div class="hero-spotlight" aria-hidden="true"></div>
+    <!-- Spotlight scene (ECHO. reference): light beams fan from the top-right
+         onto a glowing bent figure, behind the hero content. -->
+    <div class="spotlight-scene" aria-hidden="true">
+      <svg viewBox="0 0 600 620">
+        <g class="beams">
+          <polygon class="beam b1" points="590,-30 250,620 90,620" />
+          <polygon class="beam b2" points="600,-30 365,620 255,620" />
+          <polygon class="beam b3" points="612,-30 475,620 385,620" />
+          <polygon class="beam b4" points="596,-30 565,620 505,620" />
+        </g>
+        <g class="spot-figure">
+          <!-- bent-over glowing figure: separate thick strokes (head bowed, arched
+               back, arm hanging to the ground, kneeling leg) -->
+          <g transform="translate(305 345) scale(1.3) translate(-305 -345)" fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M268,328 C300,302 332,288 358,292" stroke-width="18" />
+            <path d="M272,332 C262,360 255,385 252,408" stroke-width="13" />
+            <path d="M358,292 C352,330 348,370 346,408" stroke-width="16" />
+            <path d="M358,292 C368,328 376,368 380,408" stroke-width="15" />
+            <circle cx="252" cy="338" r="15" fill="#ffffff" stroke="none" />
+          </g>
+        </g>
+      </svg>
+    </div>
     <div class="hero-outline" id="heroOutline" aria-hidden="true">PORTFOLIO&nbsp;PORTFOLIO&nbsp;</div>
 
     <div class="hero-grid">
@@ -84,41 +106,9 @@
           from a rough idea — a sketch on paper — to a site running in production.
         </p>
 
-        <!-- Pen animation (royal-pen reference): a fountain pen draws "portfolio" live.
-             The pen tip follows each stroke; it replays on a loop and via the button below. -->
-        <div class="pen-stage reveal" data-delay="4" id="penStage">
-          <p class="hand pen-tagline">i make websites you want to touch — watch:</p>
-          <svg class="pen-svg" viewBox="0 0 760 260" role="img" aria-label="A fountain pen writing the word portfolio in ink">
-            <defs>
-              <linearGradient id="nibGold" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
-              </linearGradient>
-              <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
-              </linearGradient>
-            </defs>
-            <g class="pen-word" id="penWord">
-              <path class="draw-path" d="M28,124 C48,108 70,98 88,94 C90,120 88,152 92,182 C96,206 118,218 134,204 C148,192 146,164 130,150 C118,140 104,134 96,138 C93,122 93,106 98,92 C118,86 142,92 146,112 C150,132 132,148 112,146 C128,150 142,146 154,138 C146,116 156,92 176,88 C196,84 212,102 206,126 C200,146 180,154 166,144 C158,138 158,120 168,108 C178,96 194,94 204,100 C214,104 220,108 224,112 C216,124 214,138 220,146 C226,132 230,112 240,102 C252,92 266,98 262,114 C258,128 244,132 236,124 C244,140 256,142 266,138 C274,132 280,124 284,118 C280,94 278,64 288,44 C296,34 306,42 302,62 C298,92 296,120 302,142 C314,150 328,146 334,134 C344,110 348,74 342,48 C338,28 360,22 368,40 C376,60 366,96 360,124 C354,156 348,186 356,202 C364,218 392,210 394,188 C396,166 380,146 366,140 C380,132 394,132 406,138 C402,114 412,90 432,88 C452,86 462,104 456,126 C450,146 426,152 414,142 C422,128 436,116 448,108 C456,103 460,102 466,106 C470,124 474,136 480,142 C474,112 472,76 482,48 C488,30 508,32 510,54 C512,84 504,116 498,140 C506,148 518,144 524,134 C532,124 538,112 540,104 C542,122 542,136 548,144 C558,148 568,144 574,136 C570,112 582,88 602,86 C622,84 634,104 628,126 C622,148 596,154 584,142 C594,126 610,112 622,104 C630,99 636,98 642,102" />
-              <path class="draw-path flourish" d="M642,102 C672,124 664,156 618,168 C488,198 268,206 148,192 C78,184 44,160 56,132 C62,116 82,106 100,112" />
-              <path class="draw-path" d="M266,92 C290,84 314,84 336,90" />
-              <path class="draw-path" d="M340,108 C358,100 376,100 392,106" />
-              <path class="draw-path" d="M544,76 C549,71 555,74 554,82" />
-            </g>
-            <g class="pen-tool" id="penTool" opacity="0">
-              <g id="penTilt" transform="rotate(52)">
-                <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.5" />
-                <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
-                <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
-                <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
-                <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold)" />
-                <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.5" />
-                <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
-                <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold)" />
-              </g>
-            </g>
-          </svg>
-          <button type="button" class="pen-replay hand" id="penReplay">↺ watch the pen again</button>
-        </div>
+        <p class="hand-note hand reveal" data-delay="4">i make websites you want to touch.
+          <span class="hand-note-sub">↓ watch the pen write it, just below</span>
+        </p>
 
         <div class="hero-actions reveal" data-delay="5">
           <a class="btn btn-red" href="#contact">Get started <span aria-hidden="true">→</span></a>
@@ -161,6 +151,49 @@
       <span>WEB DEVELOPER ✦ CREATIVE TECHNOLOGIST ✦ TALK · SKETCH · BUILD · LAUNCH ✦ NO BORING WEBSITES ✦&nbsp;</span>
     </div>
   </div>
+
+  <!-- ===== Pen writing (video 2: royal pen — a fountain pen writes "portfolio"
+       on cream paper, big, exactly like the reference opening shot) ===== -->
+  <section class="pen-paper" id="penPaper">
+    <p class="sec-label sec-label-dark pen-paper-label">// DEAR VISITOR — THIS WORD IS BEING WRITTEN BY HAND, LIVE</p>
+    <div class="pen-stage" id="penStage">
+      <svg class="pen-svg pen-svg-big" viewBox="0 0 760 260" role="img" aria-label="A fountain pen writing the word portfolio in blue ink on cream paper">
+        <defs>
+          <linearGradient id="nibGold" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
+          </linearGradient>
+          <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
+          </linearGradient>
+        </defs>
+        <g class="pen-word" id="penWord">
+          <path class="draw-path" d="M28,124 C48,108 70,98 88,94 C90,120 88,152 92,182 C96,206 118,218 134,204 C148,192 146,164 130,150 C118,140 104,134 96,138 C93,122 93,106 98,92 C118,86 142,92 146,112 C150,132 132,148 112,146 C128,150 142,146 154,138 C146,116 156,92 176,88 C196,84 212,102 206,126 C200,146 180,154 166,144 C158,138 158,120 168,108 C178,96 194,94 204,100 C214,104 220,108 224,112 C216,124 214,138 220,146 C226,132 230,112 240,102 C252,92 266,98 262,114 C258,128 244,132 236,124 C244,140 256,142 266,138 C274,132 280,124 284,118 C280,94 278,64 288,44 C296,34 306,42 302,62 C298,92 296,120 302,142 C314,150 328,146 334,134 C344,110 348,74 342,48 C338,28 360,22 368,40 C376,60 366,96 360,124 C354,156 348,186 356,202 C364,218 392,210 394,188 C396,166 380,146 366,140 C380,132 394,132 406,138 C402,114 412,90 432,88 C452,86 462,104 456,126 C450,146 426,152 414,142 C422,128 436,116 448,108 C456,103 460,102 466,106 C470,124 474,136 480,142 C474,112 472,76 482,48 C488,30 508,32 510,54 C512,84 504,116 498,140 C506,148 518,144 524,134 C532,124 538,112 540,104 C542,122 542,136 548,144 C558,148 568,144 574,136 C570,112 582,88 602,86 C622,84 634,104 628,126 C622,148 596,154 584,142 C594,126 610,112 622,104 C630,99 636,98 642,102" />
+          <path class="draw-path flourish" d="M642,102 C672,124 664,156 618,168 C488,198 268,206 148,192 C78,184 44,160 56,132 C62,116 82,106 100,112" />
+          <path class="draw-path" d="M266,92 C290,84 314,84 336,90" />
+          <path class="draw-path" d="M340,108 C358,100 376,100 392,106" />
+          <path class="draw-path" d="M544,76 C549,71 555,74 554,82" />
+        </g>
+        <g class="pen-tool" id="penTool" opacity="0">
+          <g id="penTilt" transform="rotate(52)">
+            <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.5" />
+            <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
+            <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
+            <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
+            <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold)" />
+            <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.5" />
+            <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
+            <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold)" />
+          </g>
+        </g>
+      </svg>
+      <p class="hand pen-under">I make websites you want to touch.</p>
+      <div class="pen-paper-btns">
+        <a class="btn btn-ink" href="#work">See my work</a>
+        <a class="btn btn-outline-ink" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+      </div>
+      <button type="button" class="pen-replay hand" id="penReplay">↺ watch the pen again</button>
+    </div>
+  </section>
 
   <!-- ===== About (video 1: Background & Philosophy) ===== -->
   <section class="section about" id="about">
@@ -209,6 +242,13 @@
     </div>
   </section>
 
+  <!-- ===== Scrolling typography (video 3: giant rows slide past each other on scroll) ===== -->
+  <section class="type-band" id="typeBand" aria-hidden="true">
+    <div class="type-row type-outline" data-speed="-0.38">CREATIVE TECHNOLOGIST — CREATIVE TECHNOLOGIST —&nbsp;</div>
+    <div class="type-row type-solid" data-speed="0.24">WEB DEVELOPER · EST. 2023 · WEB DEVELOPER · EST. 2023 ·&nbsp;</div>
+    <p class="type-centre">Where I’ve been <span>— self-taught, pen in one hand, keyboard in the other</span></p>
+  </section>
+
   <!-- ===== Process (video 2: royal pen, on cream paper) ===== -->
   <section class="section process" id="process">
     <p class="sec-label sec-label-dark reveal">// 02.00&nbsp;&nbsp;SEC_PROCESS <span>HOW IT WORKS</span></p>
@@ -220,7 +260,12 @@
       </svg>
     </h2>
 
-    <div class="process-grid">
+    <div class="process-grid-wrap">
+      <!-- The pen draws this looping connector line as you scroll (video 2 system) -->
+      <svg class="process-line" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <path id="processLinePath" vector-effect="non-scaling-stroke" d="M30,48 C170,8 310,78 450,42 C590,6 680,76 820,48 C950,22 1040,70 1170,40" fill="none" />
+      </svg>
+      <div class="process-grid">
       <article class="step-card reveal" data-delay="1" style="--r:-1.2deg">
         <span class="tape" aria-hidden="true"></span>
         <span class="step-num hand">1</span>
@@ -252,6 +297,29 @@
         <h3 class="hand">Launch</h3>
         <p>Deployed, tested on real devices, and shared with the world. That’s the fun part.</p>
       </article>
+      </div>
+      <svg class="process-pen-layer" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="nibGold2" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
+          </linearGradient>
+          <linearGradient id="penBody2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
+          </linearGradient>
+        </defs>
+        <g id="processPen" opacity="0">
+          <g transform="rotate(52) scale(.55)">
+            <path d="M0,0 C-10,-13 -12,-28 -9,-42 L9,-42 C12,-28 10,-13 0,0 Z" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1.5" />
+            <path d="M0,-3 L0,-32" stroke="#7a5510" stroke-width="2" stroke-linecap="round" fill="none" />
+            <circle cx="0" cy="-34" r="2.4" fill="#7a5510" />
+            <rect x="-10" y="-60" width="20" height="18" rx="4" fill="#151515" />
+            <rect x="-11" y="-62" width="22" height="5" fill="url(#nibGold2)" />
+            <path d="M-11,-58 L-11,-148 Q-11,-158 0,-158 Q11,-158 11,-148 L11,-58 Z" fill="url(#penBody2)" stroke="#05070f" stroke-width="1.5" />
+            <path d="M-5,-66 L-5,-140" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none" />
+            <rect x="-11" y="-146" width="22" height="5" fill="url(#nibGold2)" />
+          </g>
+        </g>
+      </svg>
     </div>
     <p class="hand process-note reveal" data-delay="2">* no boring websites. ever. — that’s the whole brief</p>
   </section>
@@ -297,20 +365,39 @@
       </div>
     </article>
 
-    <!-- WORKS ’26 rotating ring (video 3) -->
-    <div class="works-ring-wrap reveal" data-delay="1">
-      <p class="ring-caption hand">works ’26 — hover to freeze it ↻</p>
-      <div class="works-ring" id="worksRing" aria-label="Showcase of project types">
-        <span class="ring-centre">WORKS<br />’26</span>
-        <div class="ring-rotor">
-          <!-- EDIT: the six showcase cards below -->
-          <a class="ring-card rc1" href="#work" style="--a:0deg"><span>Landing<br />Pages</span></a>
-          <a class="ring-card rc2" href="#work" style="--a:60deg"><span>Web<br />Apps</span></a>
-          <a class="ring-card rc3" href="#work" style="--a:120deg"><span>E-Commerce</span></a>
-          <a class="ring-card rc4" href="#work" style="--a:180deg"><span>Dash-<br />boards</span></a>
-          <a class="ring-card rc5" href="#work" style="--a:240deg"><span>Auto-<br />mation</span></a>
-          <a class="ring-card rc6" href="#work" style="--a:300deg"><span>This<br />Site</span></a>
+    <!-- Curved landing-pages treadmill (video 3): cards bend around an
+         invisible cylinder and scroll forever. Hover pauses it. -->
+    <div class="curve-wrap reveal" data-delay="1">
+      <p class="curve-kicker hand">scroll-stopper incoming ↓</p>
+      <div class="curve-stage" id="curveStage" aria-label="Curved scrolling showcase of landing page projects">
+        <div class="curve-track" id="curveTrack">
+          <div class="curve-card cc1"><span class="curve-word">ECHO.</span><span class="curve-sub">landing page</span></div>
+          <div class="curve-card cc2"><span class="curve-word">SHOP</span><span class="curve-sub">e-commerce</span></div>
+          <div class="curve-card cc3"><span class="curve-word">portfolio</span><span class="curve-sub">personal site</span></div>
+          <div class="curve-card cc4"><span class="curve-word">DASH</span><span class="curve-sub">admin panel</span></div>
+          <div class="curve-card cc5"><span class="curve-word">BOT ✓</span><span class="curve-sub">daily reports</span></div>
+          <div class="curve-card cc6"><span class="curve-word">APP</span><span class="curve-sub">mobile-first</span></div>
         </div>
+        <div class="curve-fade curve-fade-l" aria-hidden="true"></div>
+        <div class="curve-fade curve-fade-r" aria-hidden="true"></div>
+      </div>
+      <p class="curve-title">LANDING PAGES</p>
+    </div>
+
+    <!-- WORKS ’26 ring (video 3): cards lie in a tilted 3D plane and orbit
+         the centre label, like coins on a spinning table viewed at an angle. -->
+    <div class="works-ring-wrap reveal" data-delay="1">
+      <p class="ring-caption hand">works ’26 — hover to freeze the spin ↻</p>
+      <div class="ring3d-stage" id="ringStage" aria-label="Showcase of project types rotating in 3D">
+        <div class="ring3d-plane">
+          <a class="ring3d-card rc1" href="#work" style="--a:0deg"><span>Landing<br />Pages</span></a>
+          <a class="ring3d-card rc2" href="#work" style="--a:60deg"><span>Web<br />Apps</span></a>
+          <a class="ring3d-card rc3" href="#work" style="--a:120deg"><span>E-Commerce</span></a>
+          <a class="ring3d-card rc4" href="#work" style="--a:180deg"><span>Dash-<br />boards</span></a>
+          <a class="ring3d-card rc5" href="#work" style="--a:240deg"><span>Auto-<br />mation</span></a>
+          <a class="ring3d-card rc6" href="#work" style="--a:300deg"><span>This<br />Site</span></a>
+        </div>
+        <span class="ring-centre">WORKS<br />’26</span>
       </div>
     </div>
 

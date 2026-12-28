@@ -26,7 +26,7 @@ python -m http.server 8000
 | Pen animation | `index.html` — `.pen-svg` stroke paths; timing/speed in `script.js` (`SPEED`, lift pauses) |
 | About story | `index.html` — `#about` paragraphs |
 | Stats (100% / <2s / 24/7) | `index.html` — `.hero-stats` (use `data-count` for the animation) |
-| Projects | `index.html` — `.flagship` + `.project-card` (`data-cat="web\|app\|auto"` for filtering) |
+| Projects | `index.html` — `.flagship`, curved carousel (`.curve-card`), 3D Works ring (`.ring3d-card`), `.project-card` (`data-cat="web\|app\|auto"` for filtering) |
 | WORKS ’26 ring cards | `index.html` — `.ring-card` |
 | Email button | `script.js` — set `CONTACT_EMAIL` |
 | Colours / fonts | `style.css` — `:root` variables |

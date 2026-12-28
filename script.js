@@ -7,12 +7,13 @@ const GITHUB_HANDLE = "@iliyasarete";
   "use strict";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------- loader ---------- */
   const loader = document.getElementById("loader");
   const hideLoader = () => { if (loader) loader.classList.add("done"); };
-  window.addEventListener("load", () => setTimeout(hideLoader, 650));
-  setTimeout(hideLoader, 2600); // safety net
+  window.addEventListener("load", () => setTimeout(hideLoader, 1700));
+  setTimeout(hideLoader, 4000); // safety net
   if (loader) loader.addEventListener("click", hideLoader);
 
   /* ---------- year ---------- */
@@ -242,6 +243,8 @@ const GITHUB_HANDLE = "@iliyasarete";
     }
     function finishRun() {
       penTool.style.opacity = 0;
+      penStage.classList.remove("pending");
+      penStage.classList.add("written"); // tagline + buttons fade in, like the video hero
       const id = runId;
       later(() => { if (id === runId) loopRestart(); }, 7000);
     }
@@ -254,18 +257,111 @@ const GITHUB_HANDLE = "@iliyasarete";
       runId++;
       clearTimers();
       if (raf) cancelAnimationFrame(raf);
+      penStage.classList.remove("written");
+      penStage.classList.add("pending");
       resetWord();
       elapsed = 0; lastTs = null;
       penTool.style.opacity = 1;
       raf = requestAnimationFrame(tick);
     }
+    // Like the video: the pen starts writing when the paper scrolls into view.
+    penStage.classList.add("pending");
+    let startedOnce = false;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         penVisible = entries[0].isIntersecting;
+        if (penVisible && !startedOnce) { startedOnce = true; start(); }
       }, { threshold: 0.15 }).observe(penStage);
+    } else {
+      startedOnce = true; start();
     }
     if (replayBtn) replayBtn.addEventListener("click", start);
-    later(start, 1500);
+  }
+
+  /* ---------- scrolling typography rows (video 3) ---------- */
+  const typeBand = document.getElementById("typeBand");
+  if (typeBand && !reduceMotion) {
+    const typeRows = typeBand.querySelectorAll(".type-row");
+    let typeTicking = false;
+    const updateType = () => {
+      typeTicking = false;
+      const r = typeBand.getBoundingClientRect();
+      const vh = innerHeight;
+      const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      const off = (0.5 - progress) * 640;
+      typeRows.forEach((row) => {
+        row.style.transform = `translateX(${off * parseFloat(row.dataset.speed || 0)}px)`;
+      });
+    };
+    addEventListener("scroll", () => {
+      if (!typeTicking) { typeTicking = true; requestAnimationFrame(updateType); }
+    }, { passive: true });
+    updateType();
+  }
+
+  /* ---------- process connector line, drawn by a pen as you scroll (video 2) ---------- */
+  const processLinePath = document.getElementById("processLinePath");
+  const processPen = document.getElementById("processPen");
+  const processWrap = document.querySelector(".process-grid-wrap");
+  if (processLinePath && processPen && processWrap && !reduceMotion &&
+      !window.matchMedia("(max-width: 900px)").matches) {
+    const lineLen = processLinePath.getTotalLength();
+    processLinePath.style.strokeDasharray = lineLen;
+    processLinePath.style.strokeDashoffset = lineLen;
+    let lineTicking = false;
+    const updateLine = () => {
+      lineTicking = false;
+      const r = processWrap.getBoundingClientRect();
+      const vh = innerHeight;
+      const p = clamp((vh * 0.88 - r.top) / (r.height + vh * 0.5), 0, 1);
+      processLinePath.style.strokeDashoffset = lineLen * (1 - p);
+      const pt = processLinePath.getPointAtLength(lineLen * p);
+      processPen.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      processPen.style.opacity = p > 0.02 ? 1 : 0;
+    };
+    addEventListener("scroll", () => {
+      if (!lineTicking) { lineTicking = true; requestAnimationFrame(updateLine); }
+    }, { passive: true });
+    updateLine();
+  }
+
+  /* ---------- curved landing-pages treadmill (video 3) ---------- */
+  const curveStage = document.getElementById("curveStage");
+  const curveTrack = document.getElementById("curveTrack");
+  if (curveStage && curveTrack && !reduceMotion) {
+    curveTrack.innerHTML += curveTrack.innerHTML;
+    const curveCards = Array.from(curveTrack.children);
+    const UNIQUE = 6, GAP = 34, SPEED = 0.045;
+    let curveOffset = 0, curveHover = false, curveVisible = false, curveLast = null, curveSp = 0;
+    const measureCurve = () => { curveSp = (curveCards[0] ? curveCards[0].offsetWidth : 300) + GAP; };
+    measureCurve();
+    addEventListener("resize", measureCurve);
+    curveStage.addEventListener("mouseenter", () => { curveHover = true; });
+    curveStage.addEventListener("mouseleave", () => { curveHover = false; });
+    curveStage.addEventListener("pointerdown", () => { curveHover = true; });
+    addEventListener("pointerup", () => { curveHover = false; });
+    const renderCurve = () => {
+      const loopW = curveSp * UNIQUE;
+      curveCards.forEach((card, i) => {
+        let rel = (((i * curveSp - curveOffset) % loopW) + loopW) % loopW;
+        if (rel > loopW / 2) rel -= loopW;
+        const z = -(rel * rel) * 0.0011;
+        const ry = clamp(rel * -0.055, -62, 62);
+        card.style.transform = `translateX(${rel.toFixed(1)}px) translateZ(${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
+        card.style.opacity = Math.abs(rel) > 780 ? 0 : 1;
+      });
+    };
+    const curveTick = (ts) => {
+      if (curveLast != null && curveVisible && !curveHover) curveOffset += (ts - curveLast) * SPEED;
+      curveLast = ts;
+      renderCurve();
+      requestAnimationFrame(curveTick);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => { curveVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(curveStage);
+    } else { curveVisible = true; }
+    renderCurve();
+    requestAnimationFrame(curveTick);
   }
 
   /* ---------- email button (if an email is configured) ---------- */
