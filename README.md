@@ -1,11 +1,11 @@
 # iliyasarete.github.io — Portfolio of Ilyas Arete
 
-A single-page portfolio built in pure **ECHO** style (same-to-same):
-glowing blob intro · “EXPLORE MY PORTFOLIO” silhouette hero · starry
-ABOUT ME with tilting card · spotlight beams scene · scrolling
-typography journey · curved LANDING PAGES treadmill · rotating
-WORKS ’26 3D ring · scroll-scrubbed stacked showcase · services ·
-giant LET’S TALK finale.
+A single-page portfolio in pure **“ADITHYA PORTFOLIO”** style (same-to-same):
+glowing dot → “!” → tumbling chrome letters spell ILYAS → letters morph
+into PORTFOLIO → particles converge into the portrait hero → Intro with
+scrolling stack rows → WHAT WE CAN DO service rows → FEATURED
+ENGINEERING projects → BREAK IT IF YOU CAN pixel-breakout game →
+LET’S BUILD INTELLIGENT contact finale.
 
 ## Run locally
 
@@ -20,15 +20,16 @@ python -m http.server 8000
 
 | What | Where |
 |---|---|
-| Name in intro / hero | `index.html` — loader word, `EXPLORE MY PORTFOLIO` |
-| Silhouette photo | `assets/portrait.jpg` |
-| About text | `index.html` — `#about` card |
-| Spotlight copy | `index.html` — `.spot-top`, `.spot-text` |
-| Timeline | `index.html` — `.timeline` items |
-| Projects (curve, ring, stack) | `index.html` — `.curve-card`, `.ring3d-card`, `.stack-card` + `STACK_DATA` in `script.js` |
-| Services | `index.html` — `.service-list` |
+| Intro name / morph | `index.html` — `.intro-letter` spans + `TARGET` in `script.js` |
+| Hero subtitle | `index.html` — `.hero-role` |
+| Portrait photo | `assets/portrait.jpg` |
+| About text | `index.html` — `#about` |
+| Stack chips | `index.html` — `.stack-row-inner` spans |
+| Services | `index.html` — `.service-rows` |
+| Projects | `index.html` — `.project-row` entries |
+| Game text (“AI THAT SHIPS”) | `script.js` — `GAME_LINES` + `FONT` bitmaps |
 | Email button | `script.js` — set `CONTACT_EMAIL` |
-| Colours | `style.css` — `:root` variables |
+| Intro timing | `index.html` delays in `style.css` (`.intro-*`) + morph delays in `script.js` |
 
 ## Deploy
 
