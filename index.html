@@ -3,298 +3,271 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ilyas Arete — I make websites you want to touch</title>
-<meta name="description" content="Portfolio of Ilyas Arete (iliyasarete) — part developer, part designer, part caffeinated. Talk, sketch, build, launch." />
-<meta name="theme-color" content="#f6f1e6" />
-<meta property="og:title" content="Ilyas Arete — Portfolio" />
-<meta property="og:description" content="I make websites you want to touch. Talk, sketch, build, launch." />
+<title>Ilyas Arete — Explore My Portfolio</title>
+<meta name="description" content="Portfolio of Ilyas Arete (iliyasarete) — creative technologist turning visionary ideas into fearless, interactive digital experiences." />
+<meta name="theme-color" content="#0a0a0c" />
+<meta property="og:title" content="Ilyas Arete — Explore My Portfolio" />
+<meta property="og:description" content="Creative technologist. Websites, web apps and landing pages that refuse to be boring." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 <!--
   ============================================================
-  ILYAS ARETE — portfolio, royal-pen style only (Video 2).
-  A fountain pen writes the hero word, then writes every
-  heading as you scroll — just like the reference.
-  EDIT: name/photo (assets/portrait.jpg) · about text · projects
-  · email (script.js CONTACT_EMAIL) · pen speed (script.js SPEED)
+  ILYAS ARETE — portfolio in pure ECHO style (same-to-same):
+  glowing blob intro · EXPLORE MY PORTFOLIO silhouette hero ·
+  starry ABOUT ME · spotlight scene · scrolling typography ·
+  curved landing treadmill · WORKS '26 ring · stacked showcase ·
+  services · LET'S TALK.
+  EDIT: name/photo (assets/portrait.jpg) · timeline text ·
+  projects · email (script.js CONTACT_EMAIL)
   ============================================================
 -->
 </head>
 <body>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+<!-- ===== Intro: glowing word, wobbly blob outline draws itself around it ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-blob">
+    <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path class="loader-blob-path" d="M100,22 A84,84 0 0 1 158,42 A84,84 0 0 1 182,100 A88,88 0 0 1 162,162 A80,80 0 0 1 100,176 A86,86 0 0 1 39,161 A82,82 0 0 1 18,100 A84,84 0 0 1 41,39 A78,78 0 0 1 100,22 Z"/>
+    </svg>
+    <span class="loader-word"><span>I</span><span>L</span><span>Y</span><span>A</span><span>S</span><span>.</span></span>
+  </div>
+  <p class="loader-sub">explore my portfolio</p>
+</div>
 
-<!-- ===== Header (cream, like the reference top bar) ===== -->
+<!-- ===== Header (difference blend: inverts over cream/dark sections) ===== -->
 <header class="site-header">
-  <a class="logo" href="#home" aria-label="Ilyas Arete — home">ilyas<span class="logo-dot">.</span></a>
+  <a class="logo" href="#home" aria-label="Ilyas Arete — home">ILYAS<span class="logo-dot">.</span></a>
   <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-    <a href="#about">About</a>
-    <a href="#process">Process</a>
-    <a href="#work">Work</a>
+    <a href="#home">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#journey">Experience</a>
+    <a href="#landing">Landing Pages</a>
+    <a href="#showcase">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="btn btn-ink btn-pill header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  <a class="header-cta" href="https://github.com/iliyasarete" target="_blank" rel="noopener" aria-label="GitHub profile">GitHub ↗</a>
   <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
     <span></span><span></span><span></span>
   </button>
 </header>
 
 <main>
-  <!-- ===== Hero: the pen writes "portfolio" (Video 2 opening shot) ===== -->
-  <section class="hero" id="home">
-    <p class="hero-hi hand">hi, I’m Ilyas</p>
+  <!-- ===== Hero: EXPLORE MY PORTFOLIO + silhouette ===== -->
+  <section class="explore-hero" id="home">
+    <h1 class="explore-title">
+      <span class="explore-line"><span class="explore-inner">EXPLORE&nbsp;MY</span></span>
+      <span class="explore-line"><span class="explore-inner explore-grad">PORTFOLIO</span></span>
+    </h1>
+    <div class="hero-person-wrap" id="heroPersonWrap" aria-hidden="true">
+      <img class="hero-person" src="assets/portrait.jpg" alt="" width="1024" height="1280" />
+    </div>
+    <p class="hero-corner hero-corner-l">Web Developer —<br />Based Everywhere</p>
+    <p class="hero-corner hero-corner-r">Creative Technologist<br />Scroll to explore ↓</p>
+  </section>
 
-    <div class="pen-stage" id="penStage">
-      <svg class="pen-svg" viewBox="0 0 760 280" role="img" aria-label="A fountain pen writing the word portfolio in blue ink">
-        <defs>
-          <linearGradient id="nibGold" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
-          </linearGradient>
-          <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#0a1030" /><stop offset=".35" stop-color="#2c3fa0" /><stop offset=".55" stop-color="#141d52" /><stop offset=".8" stop-color="#3a4fa8" /><stop offset="1" stop-color="#0d1440" />
-          </linearGradient>
-        </defs>
-        <g class="pen-word" id="penWord" transform="translate(0 150) skewX(-9) translate(0 -150)">
-          <path class="draw-path" d="M30,150 C62,120 94,82 118,48 C132,34 146,46 142,72 C150,96 158,118 148,136 C138,150 120,150 112,140 C110,160 112,174 118,188 C128,166 138,154 154,146"/>
-          <path class="draw-path" d="M154,146 C148,122 158,98 176,92 C196,86 210,102 206,124 C202,144 182,154 168,146 C160,140 160,124 172,112 C184,100 202,94 216,98 C226,102 232,106 238,112"/>
-          <path class="draw-path" d="M234,112 C240,128 242,142 248,150 C252,134 256,116 266,106 C276,96 288,100 284,114 C280,126 268,130 260,124 C268,142 280,146 290,142"/>
-          <path class="draw-path" d="M290,142 C300,134 308,122 312,106 C308,84 308,58 316,40 C324,26 340,32 338,54 C334,78 326,104 324,128 C322,142 326,150 334,152 C346,154 358,148 364,138"/>
-          <path class="draw-path" d="M364,138 C372,114 374,78 366,52 C360,32 380,24 390,44 C398,66 388,96 380,124 C372,150 366,178 374,196 C382,212 404,206 406,186 C408,168 394,152 380,146 C392,140 404,140 414,146"/>
-          <path class="draw-path" d="M414,146 C410,122 420,98 440,92 C460,86 474,102 470,124 C466,144 446,154 432,146 C424,140 426,124 438,112 C450,100 468,94 482,98 C492,102 498,108 504,116"/>
-          <path class="draw-path" d="M504,116 C508,132 512,144 518,150 C512,120 510,84 518,56 C524,36 542,38 544,60 C546,86 538,118 532,142 C540,150 552,146 558,136"/>
-          <path class="draw-path" d="M558,136 C566,126 572,114 574,106 C576,122 576,136 582,144 C592,148 602,144 608,136"/>
-          <path class="draw-path" d="M608,136 C604,112 614,90 634,86 C654,82 668,100 662,122 C656,144 636,154 622,146 C614,140 616,124 628,112 C640,100 658,94 672,98 C686,102 698,96 710,84"/>
-          <path class="draw-path draw-detail" d="M576,72 C581,66 588,70 586,78"/>
-          <path class="draw-path draw-detail" d="M296,84 C320,76 344,76 366,82"/>
-          <path class="draw-path flourish" d="M700,92 C726,116 718,152 680,168 C548,200 288,206 158,190 C118,185 92,172 90,152 C88,136 104,126 120,132"/>
-        </g>
-        <g id="penGhost2" class="pen-ghost" opacity="0"><use href="#penTilt" /></g>
-        <g id="penGhost1" class="pen-ghost" opacity="0"><use href="#penTilt" /></g>
-        <g class="pen-tool" id="penTool" opacity="0">
-          <g id="penTilt" transform="rotate(62)">
-            <path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1.2" />
-            <path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none" />
-            <circle cx="0" cy="-33" r="2.2" fill="#8a5f14" />
-            <path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3" />
-            <path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2" />
-            <rect x="-12" y="-70" width="24" height="5" fill="url(#nibGold)" />
-            <path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBody)" stroke="#05070f" stroke-width="1.4" />
-            <path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none" />
-            <rect x="-12" y="-152" width="24" height="5" fill="url(#nibGold)" />
-            <rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGold)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)" />
+  <!-- ===== About Me: starry swirl background, tilting card ===== -->
+  <section class="about-star" id="about">
+    <svg class="star-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20,120 C220,60 420,170 660,110 C900,50 1060,140 1220,90" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="7"/>
+      <path d="M-20,190 C240,130 460,240 700,180 C930,125 1080,210 1220,170" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/>
+      <path d="M-20,280 C260,210 500,330 740,270 C960,215 1090,300 1220,260" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="8"/>
+      <path d="M-20,370 C280,300 520,420 760,360 C980,305 1100,390 1220,350" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="6"/>
+      <path d="M-20,470 C300,400 540,520 780,460 C990,405 1110,490 1220,450" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="7"/>
+      <path d="M-20,570 C320,500 580,620 820,560 C1010,510 1120,590 1220,550" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/>
+      <path d="M-20,660 C340,590 620,700 860,645 C1030,605 1140,675 1220,640" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="8"/>
+      <path d="M170,150 c-26,-34 8,-72 44,-62 c32,9 36,46 10,60 c-20,11 -42,-1 -40,-20 c2,-16 20,-21 29,-10" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="7"/>
+      <path d="M880,120 c-30,-38 10,-82 50,-70 c36,10 40,52 12,68 c-22,12 -48,0 -46,-24 c2,-18 24,-24 34,-11" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="8"/>
+      <path d="M520,520 c-24,-32 8,-68 42,-58 c30,9 34,44 10,57 c-19,11 -40,0 -38,-20 c1,-15 20,-20 28,-9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/>
+      <path d="M1040,470 c-20,-28 7,-58 36,-49 c26,8 29,38 9,49 c-16,9 -34,0 -33,-17 c1,-13 17,-17 24,-8" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
+      <g fill="#fff">
+        <circle cx="120" cy="120" r="3" opacity=".8"/><circle cx="300" cy="80" r="2.2" opacity=".6"/>
+        <circle cx="460" cy="150" r="2.6" opacity=".7"/><circle cx="640" cy="70" r="2" opacity=".5"/>
+        <circle cx="780" cy="180" r="3" opacity=".8"/><circle cx="960" cy="90" r="2.4" opacity=".6"/>
+        <circle cx="1080" cy="200" r="2.8" opacity=".75"/><circle cx="200" cy="330" r="2.2" opacity=".55"/>
+        <circle cx="420" cy="420" r="2.6" opacity=".65"/><circle cx="700" cy="460" r="2" opacity=".5"/>
+        <circle cx="920" cy="400" r="3" opacity=".8"/><circle cx="1120" cy="340" r="2.2" opacity=".6"/>
+        <circle cx="90" cy="540" r="2.6" opacity=".7"/><circle cx="340" cy="610" r="2" opacity=".5"/>
+        <circle cx="760" cy="620" r="2.8" opacity=".75"/><circle cx="1020" cy="600" r="2.2" opacity=".55"/>
+      </g>
+      <path d="M96,700 L108,520 L118,560 L130,486 L142,560 L154,524 L166,700 Z" fill="#000" opacity=".85"/>
+    </svg>
+
+    <div class="about-inner">
+      <div class="about-card" id="aboutCard">
+        <p class="about-kicker">About Me</p>
+        <h2>ABOUT<br />ME</h2>
+        <p>I’m <strong>Ilyas Arete</strong> — a creative technologist who turns visionary ideas into fearless, interactive digital experiences. I design and build fast, clean websites and web apps that people remember — and that keep working perfectly every single day.</p>
+        <p class="about-small">HTML · CSS · JavaScript · Responsive interfaces · Git &amp; GitHub · Performance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Spotlight scene: beams + glowing figure (full-width dark panel) ===== -->
+  <section class="spot-section" id="spotlight">
+    <div class="spot-panel">
+      <div class="spotlight-scene" aria-hidden="true">
+        <svg viewBox="0 0 600 620">
+          <g class="beams">
+            <polygon class="beam b1" points="590,-30 250,620 90,620" />
+            <polygon class="beam b2" points="600,-30 365,620 255,620" />
+            <polygon class="beam b3" points="612,-30 475,620 385,620" />
+            <polygon class="beam b4" points="596,-30 565,620 505,620" />
           </g>
-        </g>
-      </svg>
-
-      <p class="pen-under">I make websites you <em>want</em> to touch.</p>
-      <p class="pen-sub">Websites with a human touch — clean layouts, honest code, and zero blah-blah. Just a pen, a plan, and a site ready to ship.</p>
-      <div class="pen-paper-btns">
-        <a class="btn btn-ink btn-pill" href="#work">See my work</a>
-        <a class="btn btn-outline-ink btn-pill" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+          <g class="spot-figure">
+            <g transform="translate(305 345) scale(1.3) translate(-305 -345)" fill="none" stroke="#ffffff" stroke-linecap="round">
+              <path d="M268,328 C300,302 332,288 358,292" stroke-width="18" />
+              <path d="M272,332 C262,360 255,385 252,408" stroke-width="13" />
+              <path d="M358,292 C352,330 348,370 346,408" stroke-width="16" />
+              <path d="M358,292 C368,328 376,368 380,408" stroke-width="15" />
+              <circle cx="252" cy="338" r="15" fill="#ffffff" stroke="none" />
+            </g>
+          </g>
+        </svg>
       </div>
-      <button type="button" class="pen-replay hand" id="penReplay">↺ watch the pen again</button>
-    </div>
-
-    <p class="hero-foot">© <span id="year">2026</span> Ilyas Arete · made by hand (and a little JavaScript)</p>
-  </section>
-
-  <!-- ===== About: heading is written by the pen on scroll ===== -->
-  <section class="section" id="about">
-    <p class="sec-label reveal">// 01&nbsp;&nbsp;ABOUT</p>
-    <h2 class="pen-write">
-      <span class="pw-line">Part developer,</span>
-      <span class="pw-line">part designer,</span>
-      <span class="pw-line">part caffeinated.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH1)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH1)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH1)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH1)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH1)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
-    </h2>
-
-    <div class="about-grid">
-      <div class="reveal">
-        <p>I’m <strong>Ilyas Arete</strong> — a developer who thinks like a designer and sketches like a storyteller. I care about how software <em>feels</em> to use, not just whether it compiles, and I aim to be skilled, disciplined, honest, responsible, and dependable on every project.</p>
-        <p>I build fast, clean, easy-to-use digital products: responsive interfaces, accessible pages, and honest code that keeps working long after launch day.</p>
-        <blockquote class="philosophy">
-          <p>“I build products that run reliably every day, rather than just looking good during a demo.”</p>
-        </blockquote>
-        <ul class="toolkit hand">
-          <li><span>✓</span> HTML &amp; CSS</li>
-          <li><span>✓</span> JavaScript</li>
-          <li><span>✓</span> Responsive design</li>
-          <li><span>✓</span> Git &amp; GitHub</li>
-          <li><span>✓</span> Performance &amp; accessibility</li>
-        </ul>
+      <p class="spot-top">Turning visionary ideas into fearless, interactive digital experiences</p>
+      <p class="spot-meta">Based in 2023 — Present</p>
+      <div class="spot-bottom">
+        <p class="spot-text">I design and build premium websites, interactive experiences and landing pages with motion, depth and measurable impact — for brands that refuse to look ordinary.</p>
+        <div class="spot-btns">
+          <a class="btn btn-white btn-pill" href="#showcase">Explore Work</a>
+          <a class="btn btn-outline-white btn-pill" href="#services">Services</a>
+        </div>
       </div>
-      <figure class="photo-card reveal" data-delay="2">
-        <span class="tape tape-tl" aria-hidden="true"></span>
-        <span class="tape tape-tr" aria-hidden="true"></span>
-        <img src="assets/portrait.jpg" alt="Black-and-white portrait of Ilyas Arete in a suit and tie" width="1024" height="1280" />
-        <figcaption class="hand">that’s me — ilyas, in my natural habitat ✎</figcaption>
-      </figure>
+      <p class="spot-foot">Designed &amp; built by Ilyas Arete</p>
     </div>
   </section>
 
-  <!-- ===== Process: steps along a winding path the pen draws on scroll ===== -->
-  <section class="section section-alt" id="process">
-    <p class="sec-label reveal">// 02&nbsp;&nbsp;PROCESS</p>
-    <h2 class="pen-write">
-      <span class="pw-line">Talk, sketch,</span>
-      <span class="pw-line">build, launch.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH2)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH2)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH2)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH2)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH2)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
-    </h2>
-
-    <div class="process-stage" id="processStage">
-      <svg class="process-line" viewBox="0 0 1200 1080" preserveAspectRatio="none" aria-hidden="true">
-        <path id="processLinePath" vector-effect="non-scaling-stroke" d="M150,110 C380,220 560,300 760,380 C620,470 380,560 260,690 C420,800 700,920 880,1010" fill="none" />
-      </svg>
-
-      <article class="process-step step1 reveal">
-        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">1</span></span>
-        <div class="step-text">
-          <h3 class="hand">Talk</h3>
-          <p>We talk through what you want people to feel — and do.</p>
-        </div>
-        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 10h32v22H20l-9 8v-8H8z"/><path d="M15 18h18M15 25h11"/></svg>
-      </article>
-
-      <article class="process-step step2 reveal" data-delay="1">
-        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">2</span></span>
-        <div class="step-text">
-          <h3 class="hand">Sketch</h3>
-          <p>Every idea starts as a messy sketch on paper.</p>
-        </div>
-        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M34 6l8 8L18 38l-10 3 3-10z"/><path d="M28 12l8 8"/></svg>
-      </article>
-
-      <article class="process-step step3 reveal" data-delay="2">
-        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">3</span></span>
-        <div class="step-text">
-          <h3 class="hand">Build</h3>
-          <p>Now the pen becomes code — clean, responsive, fast.</p>
-        </div>
-        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M16 14L6 24l10 10M32 14l10 10-10 10M27 10l-6 28"/></svg>
-      </article>
-
-      <article class="process-step step4 reveal" data-delay="3">
-        <span class="step-ring"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32,5 C50,3 61,17 59,33 C57,50 43,61 27,59 C12,57 3,43 7,26 C10,11 22,4 37,8"/></svg><span class="hand">4</span></span>
-        <div class="step-text">
-          <h3 class="hand">Launch</h3>
-          <p>Deployed, tested on real devices, shared with the world.</p>
-        </div>
-        <svg class="step-doodle" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 40c10-2 26-14 32-30-16 4-28 18-30 30z"/><path d="M8 40L4 44M14 34l-4 6"/></svg>
-      </article>
-
-      <svg class="process-pen-layer" viewBox="0 0 1200 1080" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="nibGold2" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#d99a26" /><stop offset=".55" stop-color="#f6c453" /><stop offset="1" stop-color="#f9dc8a" />
-          </linearGradient>
-          <linearGradient id="penBody2" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#0d1440" /><stop offset=".45" stop-color="#2a3a8f" /><stop offset="1" stop-color="#131c4e" />
-          </linearGradient>
-        </defs>
-        <g id="processPen" opacity="0">
-          <g transform="rotate(62) scale(.55)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGold2)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBody2)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGold2)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGold2)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g>
-        </g>
-      </svg>
-    </div>
-    <p class="hand process-note reveal">* no boring websites. ever. — that’s the whole brief</p>
-  </section>
-
-  <!-- ===== Work ===== -->
-  <section class="section" id="work">
-    <p class="sec-label reveal">// 03&nbsp;&nbsp;WORK</p>
-    <h2 class="pen-write">
-      <span class="pw-line">Things I’ve made.</span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH3)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH3)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH3)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH3)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH3)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
-    </h2>
-    <p class="section-intro reveal">Other work, chosen any way you like — taped up here like sketches on a studio wall.</p>
-
-    <div class="project-grid">
-      <article class="project-card reveal">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-portfolio"><span>portfolio</span></div>
-        <p class="mini-tag">● WEBSITE — HTML · CSS · JS</p>
-        <h3>Portfolio Website</h3>
-        <p>A personal portfolio showcasing projects and skills — the site you are looking at right now, pen and all.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
-
-      <article class="project-card reveal" data-delay="1">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-shop"><span>shop · cart · checkout</span></div>
-        <p class="mini-tag">● WEB APP — JAVASCRIPT</p>
-        <h3>E-Commerce Platform</h3>
-        <p>Daily-use web application with products, cart and a clear path from browsing to buying.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
-
-      <article class="project-card reveal" data-delay="2">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-admin"><span>admin panel</span></div>
-        <p class="mini-tag">● WEB APP — DASHBOARD</p>
-        <h3>Admin Dashboard</h3>
-        <p>A single-screen overview for managing content, users and day-to-day operations.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
-
-      <article class="project-card reveal" data-delay="1">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-bot"><span>daily report ✓</span></div>
-        <p class="mini-tag">● AUTOMATION — SCRIPTING</p>
-        <h3>Daily Reporting Bot</h3>
-        <p>Collects data from multiple sources and delivers an automatic daily summary every morning.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
-
-      <article class="project-card reveal" data-delay="2">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-landing"><span>landing page</span></div>
-        <p class="mini-tag">● WEBSITE — DESIGN + CODE</p>
-        <h3>Landing Pages</h3>
-        <p>One page, one job: explain the thing, make it beautiful, get the click.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
-
-      <article class="project-card reveal" data-delay="3">
-        <span class="tape" aria-hidden="true"></span>
-        <div class="project-visual pv-mobile"><span>mobile-first</span></div>
-        <p class="mini-tag">● WEB APP — RESPONSIVE</p>
-        <h3>Mobile-First Web App</h3>
-        <p>Built for the phone first, then scaled up — because that’s where your users actually are.</p>
-        <a href="https://github.com/iliyasarete" target="_blank" rel="noopener">Code ↗</a>
-      </article>
+  <!-- ===== Journey: giant rows slide past each other on scroll ===== -->
+  <section class="type-band" id="journey">
+    <div class="type-row type-outline" data-speed="-0.38" aria-hidden="true">CREATIVE TECHNOLOGIST — CREATIVE TECHNOLOGIST —&nbsp;</div>
+    <div class="type-row type-solid" data-speed="0.24" aria-hidden="true">WHERE I’VE BEEN · 2023 → PRESENT · WHERE I’VE BEEN ·&nbsp;</div>
+    <div class="journey-inner">
+      <h2 class="journey-title">WHERE I’VE BEEN</h2>
+      <ul class="timeline">
+        <li class="reveal"><span class="tl-year">2023</span><div><h3>Self-Taught Foundations</h3><p>HTML, CSS and JavaScript — one late night and one broken layout at a time.</p></div></li>
+        <li class="reveal" data-delay="1"><span class="tl-year">2024</span><div><h3>Building Real Interfaces</h3><p>Responsive websites and web apps, shipped and tested on real devices.</p></div></li>
+        <li class="reveal" data-delay="2"><span class="tl-year">2025</span><div><h3>Creative Technologist</h3><p>Interactive experiences, motion and landing pages that refuse to be boring.</p></div></li>
+        <li class="reveal" data-delay="3"><span class="tl-year">Present</span><div><h3>Building For The Web</h3><p>Premium websites for people with visionary ideas — and the guts to ship them.</p></div></li>
+      </ul>
     </div>
   </section>
 
-  <!-- ===== Contact: heading written by the pen, heart drawn at the end ===== -->
-  <section class="section section-alt contact" id="contact">
-    <p class="sec-label reveal">// 04&nbsp;&nbsp;CONTACT</p>
-    <div class="reveal"><svg class="curve-line" viewBox="0 0 430 115" aria-hidden="true"><path d="M404,8 C286,28 152,38 72,66 C32,80 16,96 28,108 C38,118 62,114 82,102"/></svg></div>
-    <h2 class="pen-write pen-write-centre" id="contactWrite">
-      <span class="pw-line">Let’s make</span>
-      <span class="pw-line">something people</span>
-      <span class="pw-line">want to touch.<svg class="heart-draw" viewBox="0 0 48 42" aria-hidden="true"><path class="heart-path" d="M24,38 C6,24 3,14 8,8 C13,2 22,4 24,10 C26,4 35,2 40,8 C45,14 42,24 24,38 Z"/></svg></span>
-      <span class="pen-cursor" aria-hidden="true"><svg class="pen-cursor-svg" viewBox="-80 -165 215 195"><defs><linearGradient id="nibGoldH4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d99a26"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#f9dc8a"/></linearGradient><linearGradient id="penBodyH4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1440"/><stop offset=".45" stop-color="#2a3a8f"/><stop offset="1" stop-color="#131c4e"/></linearGradient></defs><g transform="rotate(62)"><path d="M0,0 C-9,-14 -12,-30 -10,-46 L10,-46 C12,-30 9,-14 0,0 Z" fill="url(#nibGoldH4)" stroke="#7a5510" stroke-width="1.2"/><path d="M0,-2 L0,-30" stroke="#8a5f14" stroke-width="1.8" stroke-linecap="round" fill="none"/><circle cx="0" cy="-33" r="2.2" fill="#8a5f14"/><path d="M-7,-12 C-4,-8 4,-8 7,-12" fill="none" stroke="#b9822e" stroke-width="1.3"/><path d="M-10,-46 L10,-46 L12,-66 L-12,-66 Z" fill="#14161c" stroke="#05070f" stroke-width="1.2"/><rect x="-12" y="-70" width="24" height="5" fill="url(#nibGoldH4)"/><path d="M-12,-65 L-12,-148 Q-12,-160 0,-160 Q12,-160 12,-148 L12,-65 Z" fill="url(#penBodyH4)" stroke="#05070f" stroke-width="1.4"/><path d="M-6,-72 L-6,-144" stroke="rgba(255,255,255,.55)" stroke-width="3.2" stroke-linecap="round" fill="none"/><rect x="-12" y="-152" width="24" height="5" fill="url(#nibGoldH4)"/><rect x="8" y="-156" width="7" height="54" rx="3.5" fill="url(#nibGoldH4)" stroke="#7a5510" stroke-width="1" transform="rotate(7 11 -129)"/></g></svg></span>
-    </h2>
-
-    <div class="contact-actions reveal">
-      <span class="btn-wrap">
-        <a class="btn btn-ink btn-pill" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hi to Ilyas <span aria-hidden="true">↗</span></a>
-        <svg class="btn-oval" viewBox="0 0 220 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18,44 C16,16 62,5 112,7 C166,9 208,19 206,41 C204,65 158,76 104,74 C54,72 14,64 18,44"/></svg>
-      </span>
+  <!-- ===== Landing Pages: curved treadmill (video 3 signature) ===== -->
+  <section class="curve-section" id="landing">
+    <p class="curve-kicker">Featured Project</p>
+    <div class="curve-stage" id="curveStage" aria-label="Curved scrolling showcase of landing page projects">
+      <div class="curve-track" id="curveTrack">
+        <div class="curve-card cc1"><span class="curve-word">ECHO.</span><span class="curve-sub">landing page</span></div>
+        <div class="curve-card cc2"><span class="curve-word">SHOP</span><span class="curve-sub">e-commerce</span></div>
+        <div class="curve-card cc3"><span class="curve-word">portfolio</span><span class="curve-sub">personal site</span></div>
+        <div class="curve-card cc4"><span class="curve-word">DASH</span><span class="curve-sub">admin panel</span></div>
+        <div class="curve-card cc5"><span class="curve-word">BOT ✓</span><span class="curve-sub">daily reports</span></div>
+        <div class="curve-card cc6"><span class="curve-word">APP</span><span class="curve-sub">mobile-first</span></div>
+      </div>
+      <div class="curve-fade curve-fade-l" aria-hidden="true"></div>
+      <div class="curve-fade curve-fade-r" aria-hidden="true"></div>
     </div>
-    <p class="hand contact-links reveal"><a href="https://github.com/iliyasarete" target="_blank" rel="noopener">@iliyasarete</a> · <a id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">email me</a></p>
+    <p class="curve-title">LANDING PAGES</p>
+  </section>
+
+  <!-- ===== Works ’26: cards in a tilted 3D plane, orbiting the centre ===== -->
+  <section class="works-section" id="works">
+    <div class="ring3d-stage" id="ringStage" aria-label="Showcase of project types rotating in 3D">
+      <div class="ring3d-plane">
+        <a class="ring3d-card rc1" style="--a:0deg" href="#showcase"><span>Landing<br />Pages</span></a>
+        <a class="ring3d-card rc2" style="--a:60deg" href="#showcase"><span>Web<br />Apps</span></a>
+        <a class="ring3d-card rc3" style="--a:120deg" href="#showcase"><span>E-Commerce</span></a>
+        <a class="ring3d-card rc4" style="--a:180deg" href="#showcase"><span>Dash-<br />boards</span></a>
+        <a class="ring3d-card rc5" style="--a:240deg" href="#showcase"><span>Auto-<br />mation</span></a>
+        <a class="ring3d-card rc6" style="--a:300deg" href="#showcase"><span>This<br />Site</span></a>
+      </div>
+      <span class="ring-centre">WORKS<br />’26</span>
+    </div>
+    <p class="ring-hint">Hover to freeze the spin ↻</p>
+  </section>
+
+  <!-- ===== Showcase: stacked browser cards, scrubbed by scroll ===== -->
+  <section class="showcase" id="showcase">
+    <div class="showcase-sticky">
+      <div class="stack-title" aria-live="polite">
+        <p class="stack-kicker">Selected Work</p>
+        <h2 id="stackTitle">Responsive Web Application</h2>
+        <p id="stackDesc">An intuitive, responsive interface for visitors and administrators — one codebase, every screen.</p>
+        <p class="stack-index"><span id="stackIndex">01</span> / 06</p>
+      </div>
+
+      <div class="stack-cards" id="stackCards">
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.iliyasarete.github.io</span></div>
+            <div class="stack-visual sv-app"><span class="stack-word">APP</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">Responsive Web Application</p>
+        </article>
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>shop.iliyasarete.github.io</span></div>
+            <div class="stack-visual sv-shop"><span class="stack-word">SHOP</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">E-Commerce Platform</p>
+        </article>
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>admin.iliyasarete.github.io</span></div>
+            <div class="stack-visual sv-dash"><span class="stack-word">DASH</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">Admin Dashboard</p>
+        </article>
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>ilyasarete.github.io</span></div>
+            <div class="stack-visual sv-port"><span class="stack-word stack-word-hand">portfolio</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">Portfolio Website</p>
+        </article>
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>bot.iliyasarete.github.io</span></div>
+            <div class="stack-visual sv-bot"><span class="stack-word">BOT ✓</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">Daily Reporting Bot</p>
+        </article>
+        <article class="stack-card">
+          <div class="stack-browser"><div class="browser-bar"><i></i><i></i><i></i><span>pages.iliyasarete.github.io</span></div>
+            <div class="stack-visual sv-land"><span class="stack-word">LANDING</span><span class="stack-line w70"></span><span class="stack-line w45"></span></div></div>
+          <p class="stack-cap">Landing Pages</p>
+        </article>
+      </div>
+
+      <p class="stack-hint">Scroll — the showcase moves with you</p>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section class="services" id="services">
+    <p class="sec-kicker reveal">The Services We Provide</p>
+    <h2 class="services-title reveal" data-delay="1">Services</h2>
+    <ul class="service-list">
+      <li class="reveal"><span class="sv-num">01</span><div><h3>Websites That Convert</h3><p>Fast, beautiful, responsive websites designed to turn visitors into customers.</p></div><span class="sv-arrow">↗</span></li>
+      <li class="reveal" data-delay="1"><span class="sv-num">02</span><div><h3>Web Applications</h3><p>Dashboards, e-commerce and tools — clean code, honest tech, shipped to production.</p></div><span class="sv-arrow">↗</span></li>
+      <li class="reveal" data-delay="2"><span class="sv-num">03</span><div><h3>Landing Pages &amp; Interactive Experiences</h3><p>Motion, depth and personality — pages people actually remember (and want to touch).</p></div><span class="sv-arrow">↗</span></li>
+    </ul>
+    <a class="services-cta reveal" href="#contact">Let’s build yours ↗</a>
+  </section>
+
+  <!-- ===== Finale: LET'S TALK ===== -->
+  <section class="finale" id="contact">
+    <h2 class="finale-title" aria-label="Let’s talk">
+      <span class="fin-line"><span class="fin-inner"><span>L</span><span>E</span><span>T</span><span>’</span><span>S</span><span class="fin-space"></span><span>T</span><span>A</span><span>L</span><span>K</span></span></span>
+    </h2>
+    <p class="finale-sub reveal">Have a visionary idea? Let’s make it interactive.</p>
+    <div class="finale-btns reveal" data-delay="1">
+      <a class="fin-pill" href="https://github.com/iliyasarete" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="fin-pill fin-pill-white" id="emailBtn" href="https://github.com/iliyasarete" target="_blank" rel="noopener">Say hi to Ilyas ↗</a>
+      <a class="fin-pill" href="#home">Back to top ↑</a>
+    </div>
+    <div class="finale-foot">
+      <span>© <span id="year">2026</span> Ilyas Arete</span>
+      <span>Explore my portfolio — no boring websites</span>
+      <span>iliyasarete.github.io</span>
+    </div>
   </section>
 </main>
-
-<footer class="site-footer">
-  <p>© <span id="year">2026</span> Ilyas Arete · written by hand, built with code</p>
-  <p class="hand footer-hand">talk, sketch, build, launch. — again?</p>
-  <a href="#home" class="to-top">Back to top ↑</a>
-</footer>
 
 <script src="script.js"></script>
 </body>

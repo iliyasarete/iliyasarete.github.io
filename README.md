@@ -1,10 +1,11 @@
 # iliyasarete.github.io — Portfolio of Ilyas Arete
 
-A single-page portfolio built entirely in the **royal-pen style** (Video 2):
-cream paper, blue ink, handwritten headings — and one fountain pen that
-writes the hero word, then flies back to add the dots and crosses, draws
-the flourish underneath, writes every heading as you scroll, and traces
-the winding path through the process cards.
+A single-page portfolio built in pure **ECHO** style (same-to-same):
+glowing blob intro · “EXPLORE MY PORTFOLIO” silhouette hero · starry
+ABOUT ME with tilting card · spotlight beams scene · scrolling
+typography journey · curved LANDING PAGES treadmill · rotating
+WORKS ’26 3D ring · scroll-scrubbed stacked showcase · services ·
+giant LET’S TALK finale.
 
 ## Run locally
 
@@ -19,21 +20,20 @@ python -m http.server 8000
 
 | What | Where |
 |---|---|
-| Hero word the pen writes | `index.html` — `#penWord` SVG paths (one path per letter) |
-| Pen speed / ghost lifts | `script.js` — `SPEED`, lift durations in the pen step builder |
-| Headings the pen writes | `index.html` — `.pen-write` blocks (`.pw-line` per line) |
-| About text + photo | `index.html` `#about` · `assets/portrait.jpg` |
-| Process cards + path | `index.html` `#process` · `.step1–.step4` positions in `style.css` |
-| Projects | `index.html` — `.project-card` entries |
+| Name in intro / hero | `index.html` — loader word, `EXPLORE MY PORTFOLIO` |
+| Silhouette photo | `assets/portrait.jpg` |
+| About text | `index.html` — `#about` card |
+| Spotlight copy | `index.html` — `.spot-top`, `.spot-text` |
+| Timeline | `index.html` — `.timeline` items |
+| Projects (curve, ring, stack) | `index.html` — `.curve-card`, `.ring3d-card`, `.stack-card` + `STACK_DATA` in `script.js` |
+| Services | `index.html` — `.service-list` |
 | Email button | `script.js` — set `CONTACT_EMAIL` |
-| Colours / fonts | `style.css` — `:root` variables |
+| Colours | `style.css` — `:root` variables |
 
-## Deploy (GitHub Pages — user site)
+## Deploy
 
 This repo is **`iliyasarete.github.io`** under the `iliyasarete` account.
-Pushing to `main` deploys automatically to:
-
-**https://iliyasarete.github.io**
+Pushing to `main` deploys automatically to **https://iliyasarete.github.io**
 
 ```powershell
 git add .
