@@ -67,7 +67,7 @@ button{font-family:inherit;cursor:pointer}
 .intro-letter:nth-child(5){animation-delay:1.23s}
 @keyframes letterFly{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(2.1)}to{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
 .intro-extra{opacity:0;transform:scale(.6);width:0;overflow:hidden;transition:width .28s ease,opacity .28s ease,transform .28s ease}
-.intro-letter.flip{transform:rotateX(88deg) scaleY(.25);opacity:.25}
+.intro-letter.flip{transform:rotateX(88deg) scaleY(.45);opacity:.45}
 .intro-sub{margin-top:1rem;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);opacity:0;animation:fadeIn .6s ease 3.3s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
@@ -108,7 +108,7 @@ button{font-family:inherit;cursor:pointer}
   mask-image:radial-gradient(ellipse 74% 80% at 50% 40%,#000 52%,transparent 76%);
   animation:personRise 1.2s var(--ease) 3.8s both;
 }
-@keyframes personRise{from{transform:translateY(54px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes personRise{from{transform:translateY(54px);opacity:0}to{transform:translateY(0);opacity:.55}}
 .hero-title{position:relative;z-index:1;font-weight:900;line-height:.95;letter-spacing:-.01em;font-size:clamp(3rem,10.5vw,9rem);text-align:center}
 .hero-title-text{
   background-image:linear-gradient(to bottom,#ffffff 0%,#e6ecf8 38%,#9db1d4 72%,#63779e 100%);

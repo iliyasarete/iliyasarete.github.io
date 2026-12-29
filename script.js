@@ -34,16 +34,16 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
     if (i < 5) {
       el.style.animation = "none";
       el.classList.add("flip");
-      later(() => { el.textContent = TARGET[i]; el.classList.remove("flip"); }, 190);
+      later(() => { el.textContent = TARGET[i]; el.classList.remove("flip"); }, 150);
     } else {
       later(() => {
         el.style.width = el.scrollWidth + "px";
         el.style.opacity = "1";
         el.style.transform = "scale(1)";
         later(() => { el.style.width = "auto"; }, 320);
-      }, 60);
+      }, 40);
     }
-    later(() => morphStep(i + 1), 260);
+    later(() => morphStep(i + 1), 200);
   }
   if (intro && !reduceMotion) {
     later(() => morphStep(0), 1900);
@@ -119,7 +119,24 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
   if (particlesCanvas && heroSection && !reduceMotion) {
     const ctx = particlesCanvas.getContext("2d");
     let PW = 0, PH = 0, parts = [], pVisible = false, pStart = 0, pRaf = null;
-    const P_COUNT = 170;
+    const P_COUNT = 900;
+    let sampleUv = null;
+    function applySampleTargets() {
+      if (!sampleUv || !sampleUv.length || !heroPortraitWrap) return;
+      const wr = heroPortraitWrap.getBoundingClientRect();
+      const hr = heroSection.getBoundingClientRect();
+      const wl = wr.left - hr.left, wt = wr.top - hr.top;
+      const pts = sampleUv.slice();
+      for (let i = pts.length - 1; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        const tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+      }
+      parts.forEach((pt, i) => {
+        const s = pts[i % pts.length];
+        pt.tx = wl + s.u * wr.width;
+        pt.ty = wt + s.v * wr.height;
+      });
+    }
     function seedParticles() {
       parts = [];
       const cx = PW * 0.5, cy = PH * 0.52, rx = PW * 0.20, ry = PH * 0.30;
@@ -128,9 +145,37 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
         parts.push({
           sx: Math.random() * PW, sy: Math.random() * PH,
           tx: cx + Math.cos(a) * rx * rr, ty: cy + Math.sin(a) * ry * rr,
-          r: 0.8 + Math.random() * 1.8, ph: Math.random() * Math.PI * 2, dl: Math.random() * 700
+          r: 0.9 + Math.random() * 1.7, ph: Math.random() * Math.PI * 2, dl: Math.random() * 700
         });
       }
+      if (sampleUv) applySampleTargets();
+    }
+    function loadSamplePoints() {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const sc = document.createElement("canvas");
+          sc.width = 200; sc.height = 250;
+          const sctx = sc.getContext("2d", { willReadFrequently: true });
+          sctx.drawImage(img, 0, 0, 200, 250);
+          let step = 3, pts = [];
+          for (let attempt = 0; attempt < 4; attempt++) {
+            const data = sctx.getImageData(0, 0, 200, 250).data;
+            pts = [];
+            for (let y = 0; y < 250; y += step) {
+              for (let x = 0; x < 200; x += step) {
+                const idxx = (y * 200 + x) * 4;
+                const lum = 0.299 * data[idxx] + 0.587 * data[idxx + 1] + 0.114 * data[idxx + 2];
+                if (lum > 64) pts.push({ u: x / 200, v: y / 250 });
+              }
+            }
+            if (pts.length <= 1250 || step >= 9) break;
+            step += 2;
+          }
+          if (pts.length) { sampleUv = pts; applySampleTargets(); }
+        } catch (e) { /* ellipse fallback remains */ }
+      };
+      img.src = "assets/portrait.jpg";
     }
     function sizeParticles() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -140,6 +185,7 @@ const CONTACT_EMAIL = ""; // e.g. "hello@iliyasarete.com" — leave "" to link t
       seedParticles();
     }
     sizeParticles();
+    loadSamplePoints();
     addEventListener("resize", sizeParticles);
     function particleFrame(now) {
       if (!pVisible) { pRaf = null; return; }
